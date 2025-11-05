@@ -44,10 +44,10 @@ export default function FAQs() {
   }
 
   return (
-    <section id="faq" className="py-16 lg:py-24 bg-gray-50 relative">
-
+    <section id="faq" className="py-16 lg:py-24 bg-white relative">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-5xl mx-auto">
+          {/* Header */}
           <div className="text-center mb-12 lg:mb-16">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
               Frequently Asked <span className="text-primary-orange">Questions</span>
@@ -57,7 +57,8 @@ export default function FAQs() {
             </p>
           </div>
 
-          <div className="space-y-4">
+          {/* Modern FAQ Grid - 2 columns on desktop */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {faqs.map((faq, index) => {
               const Icon = faq.icon
               const isOpen = openIndex === index
@@ -65,63 +66,67 @@ export default function FAQs() {
               return (
                 <div
                   key={index}
-                  className={`bg-white border border-gray-200 rounded-xl overflow-hidden transition-all duration-300 relative group ${
+                  className={`bg-white border-2 rounded-2xl overflow-hidden transition-all duration-500 group cursor-pointer ${
                     isOpen 
-                      ? 'border-primary-orange shadow-xl' 
-                      : 'hover:border-gray-300 hover:shadow-lg'
+                      ? 'border-primary-orange shadow-2xl shadow-primary-orange/10 scale-[1.02]' 
+                      : 'border-gray-200 hover:border-primary-orange/50 hover:shadow-xl'
                   }`}
+                  onClick={() => toggleFAQ(index)}
                 >
-                  {/* Gradient accent on left when open */}
-                  {isOpen && (
-                    <div className={`absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b ${faq.gradient}`}></div>
-                  )}
-                  
-                  <button
-                    onClick={() => toggleFAQ(index)}
-                    className="w-full px-6 py-5 text-left flex items-start gap-5 hover:bg-gray-50/50 transition-colors relative"
-                  >
-                    {/* Icon with gradient */}
-                    <div className={`flex-shrink-0 w-14 h-14 rounded-xl flex items-center justify-center transition-all duration-300 ${
-                      isOpen 
-                        ? `bg-gradient-to-br ${faq.gradient} shadow-lg scale-110` 
-                        : 'bg-gray-100 group-hover:bg-gray-200'
-                    }`}>
-                      <Icon className={`w-7 h-7 transition-colors ${
-                        isOpen ? 'text-white' : 'text-gray-700'
-                      }`} />
-                    </div>
-                    
-                    <div className="flex-1 min-w-0 pr-4">
-                      <h3 className={`text-lg font-bold mb-2 transition-colors ${
-                        isOpen ? 'text-primary-orange' : 'text-gray-900'
-                      }`}>
-                        {faq.question}
-                      </h3>
-                      
-                      {isOpen && (
-                        <div className="mt-3 animate-fadeIn">
-                          <p className="text-base text-gray-600 leading-relaxed">
-                            {faq.answer}
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                    
-                    {/* Chevron icon */}
-                    <div className="flex-shrink-0">
-                      <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 ${
+                  {/* Card Content */}
+                  <div className="p-6 lg:p-8">
+                    {/* Question Header */}
+                    <div className="flex items-start gap-4 mb-4">
+                      {/* Icon Circle */}
+                      <div className={`flex-shrink-0 w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-500 ${
                         isOpen 
-                          ? `bg-gradient-to-br ${faq.gradient} bg-opacity-10 rotate-180` 
-                          : 'bg-gray-100 group-hover:bg-gray-200'
+                          ? `bg-gradient-to-br ${faq.gradient} shadow-lg` 
+                          : 'bg-gray-100 group-hover:bg-gray-50'
+                      }`}>
+                        <Icon className={`w-6 h-6 transition-colors duration-300 ${
+                          isOpen ? 'text-white' : 'text-gray-700'
+                        }`} />
+                      </div>
+                      
+                      {/* Question Text */}
+                      <div className="flex-1 min-w-0">
+                        <h3 className={`text-lg lg:text-xl font-bold transition-colors duration-300 ${
+                          isOpen ? 'text-primary-orange' : 'text-gray-900'
+                        }`}>
+                          {faq.question}
+                        </h3>
+                      </div>
+                      
+                      {/* Chevron */}
+                      <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-500 ${
+                        isOpen 
+                          ? `bg-gradient-to-br ${faq.gradient} rotate-180` 
+                          : 'bg-gray-100 group-hover:bg-gray-50'
                       }`}>
                         <ChevronDown
-                          className={`w-5 h-5 transition-colors ${
-                            isOpen ? 'text-primary-orange' : 'text-gray-600'
+                          className={`w-5 h-5 transition-colors duration-300 ${
+                            isOpen ? 'text-white' : 'text-gray-600'
                           }`}
                         />
                       </div>
                     </div>
-                  </button>
+                    
+                    {/* Answer - Animated */}
+                    <div className={`overflow-hidden transition-all duration-500 ${
+                      isOpen ? 'max-h-96 opacity-100 mt-4' : 'max-h-0 opacity-0'
+                    }`}>
+                      <div className="pt-4 border-t border-gray-100">
+                        <p className="text-base text-gray-600 leading-relaxed">
+                          {faq.answer}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Bottom gradient accent */}
+                  {isOpen && (
+                    <div className={`h-1 bg-gradient-to-r ${faq.gradient} opacity-60`}></div>
+                  )}
                 </div>
               )
             })}
