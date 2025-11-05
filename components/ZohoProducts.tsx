@@ -70,15 +70,16 @@ export default function ZohoProducts() {
             </p>
           </div>
 
-          {/* First Row - 4 Products */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+          {/* Brick Layout - 8 Column Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-8 gap-6">
+            {/* First Row - 4 Products (each spans 2 columns) */}
             {firstRow.map((product, index) => {
               const Icon = product.icon
               
               return (
                 <div
                   key={index}
-                  className="group relative bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all duration-300"
+                  className="lg:col-span-2 group relative bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all duration-300"
                 >
                   {/* Icon */}
                   <div className={`w-12 h-12 bg-gradient-to-br ${product.gradient} rounded-lg flex items-center justify-center mb-4 shadow-sm`}>
@@ -97,21 +98,18 @@ export default function ZohoProducts() {
                 </div>
               )
             })}
-          </div>
 
-          {/* Second Row - 3 Products Centered */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* Empty space for first column */}
-            <div className="hidden lg:block"></div>
+            {/* Second Row - 3 Products Offset (starts at column 1, 3, 5, each spans 2 columns) */}
+            {/* Empty space for first offset */}
+            <div className="hidden lg:block lg:col-span-1"></div>
             
-            {/* Three centered products */}
             {secondRow.map((product, index) => {
               const Icon = product.icon
               
               return (
                 <div
                   key={index + 4}
-                  className="group relative bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all duration-300"
+                  className="lg:col-span-2 group relative bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all duration-300"
                 >
                   {/* Icon */}
                   <div className={`w-12 h-12 bg-gradient-to-br ${product.gradient} rounded-lg flex items-center justify-center mb-4 shadow-sm`}>
@@ -131,8 +129,8 @@ export default function ZohoProducts() {
               )
             })}
             
-            {/* Empty space for last column */}
-            <div className="hidden lg:block"></div>
+            {/* Empty space for last offset */}
+            <div className="hidden lg:block lg:col-span-1"></div>
           </div>
         </div>
       </div>
