@@ -1,0 +1,101 @@
+'use client'
+
+import { Mail, Phone, MapPin, Linkedin, Twitter, Facebook } from 'lucide-react'
+
+export default function Footer() {
+  return (
+    <footer className="bg-gray-900 text-gray-300">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          {/* Company Info */}
+          <div>
+            <div className="flex items-center mb-4">
+              <div className="w-10 h-10 bg-gradient-to-br from-primary-orange to-primary-green rounded-full flex items-center justify-center">
+                <span className="text-white font-bold text-xl">T</span>
+              </div>
+              <span className="ml-3 text-white font-bold text-lg">Triway Technologies</span>
+            </div>
+            <p className="text-gray-400 mb-4">
+              Official Zoho Partner delivering digital transformation solutions for UAE businesses.
+            </p>
+            <div className="flex gap-4">
+              <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-orange transition-colors">
+                <Linkedin className="w-5 h-5" />
+              </a>
+              <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-orange transition-colors">
+                <Twitter className="w-5 h-5" />
+              </a>
+              <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-orange transition-colors">
+                <Facebook className="w-5 h-5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="text-white font-semibold text-lg mb-4">Quick Links</h3>
+            <ul className="space-y-2">
+              <li><a href="#services" className="hover:text-primary-orange transition-colors">Services</a></li>
+              <li><a href="#products" className="hover:text-primary-orange transition-colors">Products</a></li>
+              <li><a href="#why-us" className="hover:text-primary-orange transition-colors">Why Triway</a></li>
+              <li><a href="#testimonials" className="hover:text-primary-orange transition-colors">Testimonials</a></li>
+              <li><a href="#faq" className="hover:text-primary-orange transition-colors">FAQ</a></li>
+            </ul>
+          </div>
+
+          {/* Zoho Products */}
+          <div>
+            <h3 className="text-white font-semibold text-lg mb-4">Zoho Products</h3>
+            <ul className="space-y-2">
+              <li><a href="#" className="hover:text-primary-orange transition-colors">Zoho CRM</a></li>
+              <li><a href="#" className="hover:text-primary-orange transition-colors">Zoho Books</a></li>
+              <li><a href="#" className="hover:text-primary-orange transition-colors">Zoho People</a></li>
+              <li><a href="#" className="hover:text-primary-orange transition-colors">Zoho Projects</a></li>
+              <li><a href="#" className="hover:text-primary-orange transition-colors">Zoho Analytics</a></li>
+            </ul>
+          </div>
+
+          {/* Contact Info */}
+          <div>
+            <h3 className="text-white font-semibold text-lg mb-4">Contact Us</h3>
+            <ul className="space-y-3">
+              <li className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-primary-orange flex-shrink-0 mt-0.5" />
+                <span>Dubai, United Arab Emirates</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="w-5 h-5 text-primary-orange flex-shrink-0" />
+                <a href="tel:+971XXXXXXXXX" className="hover:text-primary-orange transition-colors">+971 XX XXX XXXX</a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail className="w-5 h-5 text-primary-orange flex-shrink-0" />
+                <a href="mailto:info@triway.ae" className="hover:text-primary-orange transition-colors">info@triway.ae</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Secondary CTA */}
+        <div className="border-t border-gray-800 pt-8 mb-8">
+          <div className="bg-gradient-to-r from-primary-orange to-primary-green rounded-2xl p-8 text-center">
+            <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
+              Ready to Transform Your Business?
+            </h3>
+            <p className="text-white/90 mb-6 text-lg">
+              Connect with Triway's Zoho experts and discover how we can help you achieve your goals.
+            </p>
+            <a href="#contact" className="bg-white text-primary-orange px-8 py-4 rounded-lg font-semibold text-lg hover:bg-opacity-90 transition-all transform hover:scale-105 inline-block">
+              Schedule a Free Consultation
+            </a>
+          </div>
+        </div>
+
+        {/* Copyright */}
+        <div className="border-t border-gray-800 pt-8 text-center text-gray-400 text-sm">
+          <p>&copy; {new Date().getFullYear()} Triway Technologies. All rights reserved. | Official Zoho Partner UAE</p>
+        </div>
+      </div>
+    </footer>
+  )
+}
+

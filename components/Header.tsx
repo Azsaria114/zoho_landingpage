@@ -1,0 +1,72 @@
+'use client'
+
+import { useState } from 'react'
+import { Menu, X } from 'lucide-react'
+
+export default function Header() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  return (
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm">
+      <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-20">
+          {/* Logo */}
+          <div className="flex-shrink-0">
+            <div className="flex items-center">
+              <div className="w-10 h-10 bg-gradient-to-br from-primary-orange to-primary-green rounded-full flex items-center justify-center">
+                <span className="text-white font-bold text-xl">T</span>
+              </div>
+              <span className="ml-3 text-xl font-bold text-gray-900">Triway Technologies</span>
+            </div>
+          </div>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-8">
+            <a href="#services" className="text-gray-700 hover:text-primary-orange transition-colors">
+              Services
+            </a>
+            <a href="#products" className="text-gray-700 hover:text-primary-orange transition-colors">
+              Products
+            </a>
+            <a href="#why-us" className="text-gray-700 hover:text-primary-orange transition-colors">
+              Why Triway
+            </a>
+            <a href="#testimonials" className="text-gray-700 hover:text-primary-orange transition-colors">
+              Testimonials
+            </a>
+            <a href="#faq" className="text-gray-700 hover:text-primary-orange transition-colors">
+              FAQ
+            </a>
+            <a href="#contact" className="bg-primary-orange text-white px-6 py-2.5 rounded-lg font-semibold hover:bg-opacity-90 transition-all transform hover:scale-105 inline-block">
+              Book Free Zoho Session
+            </a>
+          </div>
+
+          {/* Mobile menu button */}
+          <button
+            className="md:hidden p-2"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+
+        {/* Mobile Navigation */}
+        {mobileMenuOpen && (
+          <div className="md:hidden py-4 space-y-4">
+            <a href="#services" onClick={() => setMobileMenuOpen(false)} className="block text-gray-700 hover:text-primary-orange">Services</a>
+            <a href="#products" onClick={() => setMobileMenuOpen(false)} className="block text-gray-700 hover:text-primary-orange">Products</a>
+            <a href="#why-us" onClick={() => setMobileMenuOpen(false)} className="block text-gray-700 hover:text-primary-orange">Why Triway</a>
+            <a href="#testimonials" onClick={() => setMobileMenuOpen(false)} className="block text-gray-700 hover:text-primary-orange">Testimonials</a>
+            <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="block text-gray-700 hover:text-primary-orange">FAQ</a>
+            <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="block w-full bg-primary-orange text-white px-6 py-2.5 rounded-lg font-semibold text-center">
+              Book Free Zoho Session
+            </a>
+          </div>
+        )}
+      </nav>
+    </header>
+  )
+}
+
