@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { Users, DollarSign, UserCheck, Briefcase, BarChart3, Headphones, Building2 } from 'lucide-react'
 
 const products = [
@@ -7,47 +8,49 @@ const products = [
     name: 'Zoho CRM',
     description: 'Streamline customer relationships and boost sales with UAE\'s most trusted CRM solution.',
     icon: Users,
-    isHighlighted: true,
+    gradient: 'from-primary-orange to-primary-green',
   },
   {
     name: 'Zoho Books',
     description: 'Manage finances, invoicing, and accounting compliant with UAE VAT regulations.',
     icon: DollarSign,
-    isHighlighted: false,
+    gradient: 'from-primary-green to-primary-blue',
   },
   {
     name: 'Zoho People',
     description: 'HR management made simple with payroll, attendance, and employee engagement tools.',
     icon: UserCheck,
-    isHighlighted: false,
+    gradient: 'from-primary-blue to-primary-violet',
   },
   {
     name: 'Zoho Projects',
     description: 'Project planning and collaboration to deliver on time, every time.',
     icon: Briefcase,
-    isHighlighted: false,
+    gradient: 'from-primary-violet to-primary-orange',
   },
   {
     name: 'Zoho Analytics',
     description: 'Transform data into actionable insights for data-driven business decisions.',
     icon: BarChart3,
-    isHighlighted: false,
+    gradient: 'from-primary-orange to-primary-blue',
   },
   {
     name: 'Zoho Desk',
     description: 'Exceptional customer support with ticketing, live chat, and knowledge base.',
     icon: Headphones,
-    isHighlighted: false,
+    gradient: 'from-primary-green to-primary-violet',
   },
   {
     name: 'Zoho Bigin',
     description: 'CRM designed for small businesses - simple, affordable, and powerful.',
     icon: Building2,
-    isHighlighted: false,
+    gradient: 'from-primary-blue to-primary-orange',
   },
 ]
 
 export default function ZohoProducts() {
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+
   return (
     <section id="products" className="py-20 bg-gradient-to-b from-neutral-white to-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -60,41 +63,49 @@ export default function ZohoProducts() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-7xl mx-auto">
           {products.map((product, index) => {
             const Icon = product.icon
-            const isHighlighted = product.isHighlighted
+            const isHovered = hoveredIndex === index
             
             return (
               <div
                 key={index}
-                className={`group relative aspect-square rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer ${
-                  isHighlighted 
-                    ? 'bg-primary-blue text-white' 
-                    : 'bg-white text-gray-900 border border-gray-100'
-                }`}
+                onMouseEnter={() => setHoveredIndex(index)}
+                onMouseLeave={() => setHoveredIndex(null)}
+                className="group relative bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 overflow-hidden cursor-pointer"
               >
-                <div className="flex flex-col items-center justify-center h-full p-6 text-center">
+                {/* Gradient overlay on hover */}
+                <div className={`absolute inset-0 bg-gradient-to-br ${product.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}></div>
+                
+                {/* Circular decoration */}
+                <div className={`absolute -top-10 -right-10 w-32 h-32 bg-gradient-to-br ${product.gradient} rounded-full opacity-10 blur-2xl group-hover:opacity-20 transition-opacity`}></div>
+                
+                <div className="relative z-10 p-6 min-h-[280px] flex flex-col">
                   {/* Icon */}
-                  <div className={`mb-4 ${
-                    isHighlighted ? 'text-white' : 'text-primary-blue'
+                  <div className={`mb-4 transition-colors duration-300 ${
+                    isHovered ? 'text-white' : 'text-primary-blue'
                   }`}>
-                    <Icon className="w-12 h-12 mx-auto" />
+                    <div className={`w-16 h-16 rounded-full bg-gradient-to-br ${product.gradient} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
+                      <Icon className="w-8 h-8 text-white" />
+                    </div>
                   </div>
                   
                   {/* Title */}
-                  <h3 className={`text-lg font-bold mb-3 ${
-                    isHighlighted ? 'text-white' : 'text-gray-900'
+                  <h3 className={`text-xl font-bold mb-3 transition-colors duration-300 ${
+                    isHovered ? 'text-white' : 'text-gray-900'
                   }`}>
                     {product.name}
                   </h3>
                   
-                  {/* Description - only for highlighted card */}
-                  {isHighlighted && (
-                    <p className="text-white/90 text-sm leading-relaxed mt-auto">
-                      {product.description}
-                    </p>
-                  )}
+                  {/* Description */}
+                  <p className={`text-sm leading-relaxed transition-all duration-300 mt-auto ${
+                    isHovered 
+                      ? 'text-white/90 opacity-100' 
+                      : 'text-gray-600 opacity-0 group-hover:opacity-100'
+                  }`}>
+                    {product.description}
+                  </p>
                 </div>
               </div>
             )
