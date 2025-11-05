@@ -45,20 +45,19 @@ export default function WhyTriway() {
   
   return (
     <section id="why-us" className="py-16 lg:py-24 bg-gray-900 relative">
-      
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-7xl mx-auto">
           {/* Two Column Layout */}
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
             {/* Left Column - Text Content */}
-            <div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">
+            <div className="lg:sticky lg:top-24">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
                 Why Choose <span className="text-primary-orange">Triway</span>?
               </h2>
               <p className="text-lg text-gray-300 leading-relaxed mb-8">
                 Your trusted partner for Zoho implementation and support in the UAE. We combine deep technical expertise with local market knowledge to deliver solutions that drive real business results. Our certified consultants work closely with your team to ensure seamless integration and ongoing success.
               </p>
-              <a href="#contact" className="inline-flex items-center gap-2 border-2 border-white/20 text-white px-6 py-3 rounded-lg font-semibold hover:border-primary-orange hover:bg-primary-orange/10 transition-all">
+              <a href="#contact" className="inline-flex items-center gap-2 border border-white/20 bg-transparent text-white px-6 py-3 rounded-lg font-semibold hover:border-primary-orange hover:bg-primary-orange/10 transition-all">
                 Learn More
               </a>
             </div>
@@ -66,26 +65,24 @@ export default function WhyTriway() {
             {/* Right Column - 2x2 Grid of Cards */}
             <div className="grid grid-cols-2 gap-6">
               {mainUsps.map((usp, index) => {
-                const Icon = usp.icon
-                
                 return (
                   <div
                     key={index}
-                    className="group relative bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 rounded-xl p-6 hover:border-primary-orange/50 transition-all duration-300"
+                    className="group relative bg-gray-800 border border-gray-700 rounded-lg p-6 hover:border-primary-orange/50 transition-all duration-300"
                   >
-                    {/* Gradient glow on hover */}
-                    <div className={`absolute inset-0 bg-gradient-to-br ${usp.gradient} opacity-0 group-hover:opacity-10 rounded-xl transition-opacity duration-300`}></div>
+                    {/* Subtle gradient glow */}
+                    <div className={`absolute inset-0 bg-gradient-to-br ${usp.gradient} opacity-0 group-hover:opacity-5 rounded-lg transition-opacity duration-300`}></div>
                     
                     {/* Number badge */}
                     <div className="relative z-10 mb-4">
-                      <div className="inline-flex items-center justify-center w-8 h-8 bg-white/10 rounded-lg mb-3">
-                        <span className="text-white font-bold text-xs">{String(index + 1).padStart(2, '0')}</span>
+                      <div className="inline-flex items-center justify-center w-10 h-6 bg-white/10 rounded px-2">
+                        <span className="text-white font-bold text-sm">{String(index + 1).padStart(2, '0')}</span>
                       </div>
                     </div>
                     
                     {/* Content */}
                     <div className="relative z-10">
-                      <h3 className="text-lg font-bold text-white mb-2">
+                      <h3 className="text-lg font-bold text-white mb-3">
                         {usp.title}
                       </h3>
                       <p className="text-sm text-gray-400 leading-relaxed">
