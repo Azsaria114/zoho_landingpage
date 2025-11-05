@@ -26,8 +26,14 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="py-20 lg:py-28 bg-gray-50">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="testimonials" className="py-20 lg:py-28 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
+      {/* Background decorative elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-10 left-1/4 w-64 h-64 bg-primary-orange/5 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-10 right-1/4 w-72 h-72 bg-primary-green/5 rounded-full blur-3xl"></div>
+      </div>
+
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12 lg:mb-16">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
@@ -38,42 +44,49 @@ export default function Testimonials() {
             </p>
           </div>
 
-          <div className="space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
             {testimonials.map((testimonial, index) => {
               return (
                 <div
                   key={index}
-                  className="bg-white border-l-4 border-primary-orange rounded-lg p-6 lg:p-8 shadow-sm hover:shadow-md transition-shadow duration-300"
+                  className="bg-white border border-gray-200 rounded-xl p-6 lg:p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 relative overflow-hidden group"
                 >
-                  <div className="flex flex-col lg:flex-row lg:items-start gap-6">
-                    {/* Left side - Avatar and Info */}
-                    <div className="flex-shrink-0 flex items-start gap-4 lg:flex-col lg:items-center lg:text-center">
-                      <div className="w-16 h-16 bg-primary-orange/10 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span className="text-primary-orange font-bold text-xl">
+                  {/* Gradient accent on top */}
+                  <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-orange to-primary-green"></div>
+                  
+                  <div className="flex flex-col h-full pt-4">
+                    {/* Rating stars */}
+                    <div className="flex gap-1 mb-4">
+                      {[...Array(testimonial.rating)].map((_, i) => (
+                        <span key={i} className="text-primary-orange text-xl">★</span>
+                      ))}
+                    </div>
+                    
+                    {/* Quote icon */}
+                    <div className="absolute top-8 right-6 opacity-10">
+                      <svg className="w-16 h-16 text-primary-orange" fill="currentColor" viewBox="0 0 32 32">
+                        <path d="M10 8c-3.3 0-6 2.7-6 6v10h10V14H8c0-1.1.9-2 2-2V8zm16 0c-3.3 0-6 2.7-6 6v10h10V14h-6c0-1.1.9-2 2-2V8z" />
+                      </svg>
+                    </div>
+                    
+                    <p className="text-gray-700 leading-relaxed text-base lg:text-lg mb-6 flex-grow relative z-10">
+                      "{testimonial.content}"
+                    </p>
+                    
+                    {/* Author Info */}
+                    <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+                      <div className="w-12 h-12 bg-gradient-to-br from-primary-orange to-primary-green rounded-full flex items-center justify-center flex-shrink-0 shadow-md">
+                        <span className="text-white font-bold text-lg">
                           {testimonial.name.charAt(0)}
                         </span>
                       </div>
-                      <div className="lg:mt-3 lg:text-center">
-                        <p className="font-bold text-gray-900 text-lg mb-1">
+                      <div className="flex-1">
+                        <p className="font-bold text-gray-900 text-base mb-0.5">
                           {testimonial.name}
                         </p>
-                        <p className="text-sm text-gray-600 mb-1">{testimonial.role}</p>
+                        <p className="text-sm text-gray-600 mb-0.5">{testimonial.role}</p>
                         <p className="text-sm text-primary-orange font-semibold">{testimonial.company}</p>
                       </div>
-                    </div>
-
-                    {/* Right side - Content */}
-                    <div className="flex-1">
-                      {/* Rating stars */}
-                      <div className="flex gap-1 mb-4">
-                        {[...Array(testimonial.rating)].map((_, i) => (
-                          <span key={i} className="text-primary-orange text-lg">★</span>
-                        ))}
-                      </div>
-                      
-                      <p className="text-gray-700 leading-relaxed text-base lg:text-lg">
-                        "{testimonial.content}"
-                      </p>
                     </div>
                   </div>
                 </div>

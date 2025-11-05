@@ -44,8 +44,14 @@ export default function FAQs() {
   }
 
   return (
-    <section id="faq" className="py-20 lg:py-28 bg-gray-50">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="faq" className="py-20 lg:py-28 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
+      {/* Background decorative elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 right-1/4 w-64 h-64 bg-primary-orange/5 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 left-1/4 w-72 h-72 bg-primary-green/5 rounded-full blur-3xl"></div>
+      </div>
+
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12 lg:mb-16">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
@@ -64,34 +70,41 @@ export default function FAQs() {
               return (
                 <div
                   key={index}
-                  className={`bg-white border border-gray-200 rounded-lg overflow-hidden transition-all duration-300 ${
+                  className={`bg-white border border-gray-200 rounded-xl overflow-hidden transition-all duration-300 relative group ${
                     isOpen 
-                      ? 'border-primary-orange shadow-lg' 
-                      : 'hover:border-gray-300'
+                      ? 'border-primary-orange shadow-xl' 
+                      : 'hover:border-gray-300 hover:shadow-lg'
                   }`}
                 >
+                  {/* Gradient accent on left when open */}
+                  {isOpen && (
+                    <div className={`absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b ${faq.gradient}`}></div>
+                  )}
+                  
                   <button
                     onClick={() => toggleFAQ(index)}
-                    className="w-full px-6 py-5 text-left flex items-start gap-5 hover:bg-gray-50 transition-colors"
+                    className="w-full px-6 py-5 text-left flex items-start gap-5 hover:bg-gray-50/50 transition-colors relative"
                   >
-                    {/* Icon */}
-                    <div className={`flex-shrink-0 w-12 h-12 rounded-lg bg-gray-100 flex items-center justify-center transition-colors ${
-                      isOpen ? 'bg-primary-orange' : ''
+                    {/* Icon with gradient */}
+                    <div className={`flex-shrink-0 w-14 h-14 rounded-xl flex items-center justify-center transition-all duration-300 ${
+                      isOpen 
+                        ? `bg-gradient-to-br ${faq.gradient} shadow-lg scale-110` 
+                        : 'bg-gray-100 group-hover:bg-gray-200'
                     }`}>
-                      <Icon className={`w-6 h-6 transition-colors ${
+                      <Icon className={`w-7 h-7 transition-colors ${
                         isOpen ? 'text-white' : 'text-gray-700'
                       }`} />
                     </div>
                     
                     <div className="flex-1 min-w-0 pr-4">
-                      <h3 className={`text-lg font-bold text-gray-900 mb-2 transition-colors ${
-                        isOpen ? 'text-primary-orange' : ''
+                      <h3 className={`text-lg font-bold mb-2 transition-colors ${
+                        isOpen ? 'text-primary-orange' : 'text-gray-900'
                       }`}>
                         {faq.question}
                       </h3>
                       
                       {isOpen && (
-                        <div className="mt-3">
+                        <div className="mt-3 animate-fadeIn">
                           <p className="text-base text-gray-600 leading-relaxed">
                             {faq.answer}
                           </p>
@@ -101,8 +114,10 @@ export default function FAQs() {
                     
                     {/* Chevron icon */}
                     <div className="flex-shrink-0">
-                      <div className={`w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center transition-all duration-300 ${
-                        isOpen ? 'bg-primary-orange/10 rotate-180' : ''
+                      <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 ${
+                        isOpen 
+                          ? `bg-gradient-to-br ${faq.gradient} bg-opacity-10 rotate-180` 
+                          : 'bg-gray-100 group-hover:bg-gray-200'
                       }`}>
                         <ChevronDown
                           className={`w-5 h-5 transition-colors ${

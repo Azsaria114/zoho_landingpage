@@ -68,25 +68,30 @@ export default function ImplementationTimeline() {
                 const Icon = step.icon
                 return (
                   <div key={index} className="relative">
-                    {/* Connecting line */}
+                    {/* Connecting line with gradient */}
                     {index < steps.length - 1 && (
-                      <div className="absolute top-12 left-full w-full h-0.5 bg-gray-300 z-0"></div>
+                      <div className="absolute top-12 left-full w-full h-1 z-0">
+                        <div className={`h-full bg-gradient-to-r ${step.color} opacity-30`}></div>
+                      </div>
                     )}
                     
                     {/* Step card */}
-                    <div className="bg-white border border-gray-200 rounded-lg p-5 lg:p-6 hover:border-primary-orange hover:shadow-lg transition-all duration-300 relative">
-                      {/* Number badge */}
-                      <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 w-10 h-10 bg-primary-orange rounded-full flex items-center justify-center shadow-lg z-10">
+                    <div className="bg-white border border-gray-200 rounded-xl p-5 lg:p-6 hover:border-primary-orange hover:shadow-xl transition-all duration-300 relative transform hover:-translate-y-1 group overflow-hidden">
+                      {/* Gradient overlay on hover */}
+                      <div className={`absolute inset-0 bg-gradient-to-br ${step.color} opacity-0 group-hover:opacity-5 transition-opacity duration-300`}></div>
+                      
+                      {/* Number badge with gradient */}
+                      <div className={`absolute -top-3 left-1/2 transform -translate-x-1/2 w-12 h-12 bg-gradient-to-br ${step.color} rounded-full flex items-center justify-center shadow-xl z-10 group-hover:scale-110 transition-transform duration-300`}>
                         <span className="text-white font-bold text-sm">{step.number}</span>
                       </div>
                       
-                      {/* Icon */}
-                      <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mt-5 mb-4 mx-auto flex-shrink-0">
-                        <Icon className="w-6 h-6 text-gray-700" />
+                      {/* Icon with gradient */}
+                      <div className={`w-14 h-14 bg-gradient-to-br ${step.color} rounded-xl flex items-center justify-center mt-6 mb-4 mx-auto flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                        <Icon className="w-7 h-7 text-white" />
                       </div>
                       
-                      <h3 className="text-base lg:text-lg font-bold text-gray-900 mb-3 text-center">{step.title}</h3>
-                      <p className="text-xs lg:text-sm text-gray-600 leading-relaxed text-center">{step.description}</p>
+                      <h3 className="text-base lg:text-lg font-bold text-gray-900 mb-3 text-center relative z-10">{step.title}</h3>
+                      <p className="text-xs lg:text-sm text-gray-600 leading-relaxed text-center relative z-10">{step.description}</p>
                     </div>
                   </div>
                 )

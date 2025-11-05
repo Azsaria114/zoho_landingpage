@@ -35,8 +35,14 @@ const benefits = [
 
 export default function Benefits() {
   return (
-    <section id="services" className="py-20 lg:py-28 bg-white">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="services" className="py-20 lg:py-28 bg-gradient-to-b from-white to-gray-50 relative overflow-hidden">
+      {/* Background decorative elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 right-10 w-72 h-72 bg-primary-orange/5 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 left-10 w-80 h-80 bg-primary-green/5 rounded-full blur-3xl"></div>
+      </div>
+
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12 lg:mb-16">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
@@ -53,16 +59,19 @@ export default function Benefits() {
               return (
                 <div
                   key={index}
-                  className="group bg-white border border-gray-200 rounded-lg p-6 lg:p-8 hover:border-primary-orange transition-all duration-300 hover:shadow-lg"
+                  className="group bg-white border border-gray-200 rounded-xl p-6 lg:p-8 hover:border-primary-orange hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 relative overflow-hidden"
                 >
-                  <div className="flex flex-col h-full">
-                    {/* Icon with simple background */}
-                    <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mb-5 group-hover:bg-primary-orange transition-colors duration-300">
-                      <Icon className="w-6 h-6 text-gray-700 group-hover:text-white transition-colors" />
+                  {/* Gradient overlay on hover */}
+                  <div className={`absolute inset-0 bg-gradient-to-br ${benefit.color} opacity-0 group-hover:opacity-5 transition-opacity duration-300`}></div>
+                  
+                  <div className="flex flex-col h-full relative z-10">
+                    {/* Icon with gradient background */}
+                    <div className={`w-14 h-14 bg-gradient-to-br ${benefit.color} rounded-xl flex items-center justify-center mb-5 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                      <Icon className="w-7 h-7 text-white" />
                     </div>
                     
                     {/* Stat number */}
-                    <div className="text-4xl lg:text-5xl font-bold text-gray-900 mb-3">
+                    <div className={`text-4xl lg:text-5xl font-bold bg-gradient-to-r ${benefit.color} bg-clip-text text-transparent mb-3`}>
                       {benefit.stat}
                     </div>
                     

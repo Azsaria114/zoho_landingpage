@@ -68,12 +68,15 @@ export default function ZohoProducts() {
               return (
                 <div
                   key={index}
-                  className="group bg-white border border-gray-200 rounded-lg p-6 hover:border-primary-orange hover:shadow-lg transition-all duration-300"
+                  className="group bg-white border border-gray-200 rounded-xl p-6 hover:border-primary-orange hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 relative overflow-hidden"
                 >
-                  <div className="flex flex-col h-full">
-                    {/* Icon */}
-                    <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary-orange transition-colors duration-300 flex-shrink-0">
-                      <Icon className="w-6 h-6 text-gray-700 group-hover:text-white transition-colors" />
+                  {/* Gradient overlay on hover */}
+                  <div className={`absolute inset-0 bg-gradient-to-br ${product.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-300`}></div>
+                  
+                  <div className="flex flex-col h-full relative z-10">
+                    {/* Icon with gradient */}
+                    <div className={`w-14 h-14 bg-gradient-to-br ${product.gradient} rounded-xl flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition-transform duration-300 flex-shrink-0`}>
+                      <Icon className="w-7 h-7 text-white" />
                     </div>
                     
                     {/* Title */}
