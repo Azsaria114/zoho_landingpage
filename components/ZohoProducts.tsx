@@ -1,40 +1,49 @@
 'use client'
 
+import { Users, DollarSign, UserCheck, Briefcase, BarChart3, Headphones, Building2 } from 'lucide-react'
+
 const products = [
   {
     name: 'Zoho CRM',
     description: 'Streamline customer relationships and boost sales with UAE\'s most trusted CRM solution.',
-    gradient: 'from-primary-orange to-primary-green',
+    icon: Users,
+    isHighlighted: true,
   },
   {
     name: 'Zoho Books',
     description: 'Manage finances, invoicing, and accounting compliant with UAE VAT regulations.',
-    gradient: 'from-primary-green to-primary-blue',
+    icon: DollarSign,
+    isHighlighted: false,
   },
   {
     name: 'Zoho People',
     description: 'HR management made simple with payroll, attendance, and employee engagement tools.',
-    gradient: 'from-primary-blue to-primary-violet',
+    icon: UserCheck,
+    isHighlighted: false,
   },
   {
     name: 'Zoho Projects',
     description: 'Project planning and collaboration to deliver on time, every time.',
-    gradient: 'from-primary-violet to-primary-orange',
+    icon: Briefcase,
+    isHighlighted: false,
   },
   {
     name: 'Zoho Analytics',
     description: 'Transform data into actionable insights for data-driven business decisions.',
-    gradient: 'from-primary-orange to-primary-blue',
+    icon: BarChart3,
+    isHighlighted: false,
   },
   {
     name: 'Zoho Desk',
     description: 'Exceptional customer support with ticketing, live chat, and knowledge base.',
-    gradient: 'from-primary-green to-primary-violet',
+    icon: Headphones,
+    isHighlighted: false,
   },
   {
     name: 'Zoho Bigin',
     description: 'CRM designed for small businesses - simple, affordable, and powerful.',
-    gradient: 'from-primary-blue to-primary-orange',
+    icon: Building2,
+    isHighlighted: false,
   },
 ]
 
@@ -51,27 +60,45 @@ export default function ZohoProducts() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {products.map((product, index) => (
-            <div
-              key={index}
-              className="group relative bg-white p-8 rounded-2xl shadow-md hover:shadow-2xl transition-all transform hover:-translate-y-2 border border-gray-100 overflow-hidden"
-            >
-              {/* Gradient overlay on hover */}
-              <div className={`absolute inset-0 bg-gradient-to-br ${product.gradient} opacity-0 group-hover:opacity-5 transition-opacity`}></div>
-              
-              {/* Circular decoration */}
-              <div className={`absolute -top-10 -right-10 w-32 h-32 bg-gradient-to-br ${product.gradient} rounded-full opacity-10 blur-2xl`}></div>
-              
-              <div className="relative z-10">
-                <div className={`w-14 h-14 bg-gradient-to-br ${product.gradient} rounded-full mb-4 flex items-center justify-center`}>
-                  <span className="text-white font-bold text-xl">{product.name.charAt(0)}</span>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+          {products.map((product, index) => {
+            const Icon = product.icon
+            const isHighlighted = product.isHighlighted
+            
+            return (
+              <div
+                key={index}
+                className={`group relative aspect-square rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer ${
+                  isHighlighted 
+                    ? 'bg-primary-blue text-white' 
+                    : 'bg-white text-gray-900 border border-gray-100'
+                }`}
+              >
+                <div className="flex flex-col items-center justify-center h-full p-6 text-center">
+                  {/* Icon */}
+                  <div className={`mb-4 ${
+                    isHighlighted ? 'text-white' : 'text-primary-blue'
+                  }`}>
+                    <Icon className="w-12 h-12 mx-auto" />
+                  </div>
+                  
+                  {/* Title */}
+                  <h3 className={`text-lg font-bold mb-3 ${
+                    isHighlighted ? 'text-white' : 'text-gray-900'
+                  }`}>
+                    {product.name}
+                  </h3>
+                  
+                  {/* Description - only for highlighted card */}
+                  {isHighlighted && (
+                    <p className="text-white/90 text-sm leading-relaxed mt-auto">
+                      {product.description}
+                    </p>
+                  )}
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-3">{product.name}</h3>
-                <p className="text-gray-600 leading-relaxed">{product.description}</p>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>
