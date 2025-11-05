@@ -47,22 +47,22 @@ export default function Benefits() {
             </p>
           </div>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
             {benefits.map((benefit, index) => {
               const Icon = benefit.icon
               return (
                 <div
                   key={index}
-                  className="group bg-white border border-gray-200 rounded-lg p-8 hover:border-primary-orange transition-all duration-300 hover:shadow-lg"
+                  className="group bg-white border border-gray-200 rounded-lg p-6 lg:p-8 hover:border-primary-orange transition-all duration-300 hover:shadow-lg"
                 >
                   <div className="flex flex-col h-full">
                     {/* Icon with simple background */}
-                    <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary-orange transition-colors duration-300">
+                    <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mb-5 group-hover:bg-primary-orange transition-colors duration-300">
                       <Icon className="w-6 h-6 text-gray-700 group-hover:text-white transition-colors" />
                     </div>
                     
                     {/* Stat number */}
-                    <div className="text-4xl lg:text-5xl font-bold text-gray-900 mb-2">
+                    <div className="text-4xl lg:text-5xl font-bold text-gray-900 mb-3">
                       {benefit.stat}
                     </div>
                     

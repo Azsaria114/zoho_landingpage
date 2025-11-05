@@ -63,30 +63,30 @@ export default function ImplementationTimeline() {
 
           {/* Desktop Timeline */}
           <div className="hidden lg:block">
-            <div className="grid grid-cols-6 gap-6">
+            <div className="grid grid-cols-6 gap-4 lg:gap-6">
               {steps.map((step, index) => {
                 const Icon = step.icon
                 return (
                   <div key={index} className="relative">
                     {/* Connecting line */}
                     {index < steps.length - 1 && (
-                      <div className="absolute top-12 left-full w-full h-0.5 bg-gray-300"></div>
+                      <div className="absolute top-12 left-full w-full h-0.5 bg-gray-300 z-0"></div>
                     )}
                     
                     {/* Step card */}
-                    <div className="bg-white border border-gray-200 rounded-lg p-6 hover:border-primary-orange hover:shadow-lg transition-all duration-300">
+                    <div className="bg-white border border-gray-200 rounded-lg p-5 lg:p-6 hover:border-primary-orange hover:shadow-lg transition-all duration-300 relative">
                       {/* Number badge */}
                       <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 w-10 h-10 bg-primary-orange rounded-full flex items-center justify-center shadow-lg z-10">
                         <span className="text-white font-bold text-sm">{step.number}</span>
                       </div>
                       
                       {/* Icon */}
-                      <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mt-4 mb-4 mx-auto">
+                      <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mt-5 mb-4 mx-auto flex-shrink-0">
                         <Icon className="w-6 h-6 text-gray-700" />
                       </div>
                       
-                      <h3 className="text-lg font-bold text-gray-900 mb-3 text-center">{step.title}</h3>
-                      <p className="text-sm text-gray-600 leading-relaxed text-center">{step.description}</p>
+                      <h3 className="text-base lg:text-lg font-bold text-gray-900 mb-3 text-center">{step.title}</h3>
+                      <p className="text-xs lg:text-sm text-gray-600 leading-relaxed text-center">{step.description}</p>
                     </div>
                   </div>
                 )
@@ -99,10 +99,10 @@ export default function ImplementationTimeline() {
             {steps.map((step, index) => {
               const Icon = step.icon
               return (
-                <div key={index} className="flex gap-6 relative">
+                <div key={index} className="flex gap-4 lg:gap-6 relative">
                   {/* Vertical line */}
                   {index < steps.length - 1 && (
-                    <div className="absolute left-7 top-16 w-0.5 h-full bg-gray-300"></div>
+                    <div className="absolute left-7 top-16 w-0.5 h-full bg-gray-300 z-0"></div>
                   )}
                   
                   {/* Icon circle */}
@@ -116,9 +116,9 @@ export default function ImplementationTimeline() {
                   </div>
                   
                   {/* Content card */}
-                  <div className="flex-1 bg-white border border-gray-200 rounded-lg p-6">
-                    <h3 className="text-xl font-bold text-gray-900 mb-2">{step.title}</h3>
-                    <p className="text-base text-gray-600 leading-relaxed">{step.description}</p>
+                  <div className="flex-1 bg-white border border-gray-200 rounded-lg p-5 lg:p-6">
+                    <h3 className="text-lg lg:text-xl font-bold text-gray-900 mb-2">{step.title}</h3>
+                    <p className="text-sm lg:text-base text-gray-600 leading-relaxed">{step.description}</p>
                   </div>
                 </div>
               )

@@ -1,7 +1,5 @@
 'use client'
 
-import { Quote } from 'lucide-react'
-
 const testimonials = [
   {
     name: 'Ahmed Al Mansoori',
@@ -9,7 +7,6 @@ const testimonials = [
     role: 'CEO',
     content: 'Triway transformed our entire business operations with Zoho. The implementation was seamless, and their ongoing support is exceptional. Our productivity has increased by 40% since going live.',
     rating: 5,
-    featured: true,
   },
   {
     name: 'Sarah Johnson',
@@ -29,9 +26,9 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="py-20 lg:py-28 bg-white">
+    <section id="testimonials" className="py-20 lg:py-28 bg-gray-50">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12 lg:mb-16">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
               What Our <span className="text-primary-orange">Clients Say</span>
@@ -41,36 +38,42 @@ export default function Testimonials() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="space-y-6">
             {testimonials.map((testimonial, index) => {
               return (
                 <div
                   key={index}
-                  className="bg-white border border-gray-200 rounded-lg p-8 hover:border-primary-orange hover:shadow-lg transition-all duration-300"
+                  className="bg-white border-l-4 border-primary-orange rounded-lg p-6 lg:p-8 shadow-sm hover:shadow-md transition-shadow duration-300"
                 >
-                  <div className="flex flex-col h-full">
-                    {/* Quote icon */}
-                    <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mb-6">
-                      <Quote className="w-6 h-6 text-gray-700" />
+                  <div className="flex flex-col lg:flex-row lg:items-start gap-6">
+                    {/* Left side - Avatar and Info */}
+                    <div className="flex-shrink-0 flex items-start gap-4 lg:flex-col lg:items-center lg:text-center">
+                      <div className="w-16 h-16 bg-primary-orange/10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <span className="text-primary-orange font-bold text-xl">
+                          {testimonial.name.charAt(0)}
+                        </span>
+                      </div>
+                      <div className="lg:mt-3 lg:text-center">
+                        <p className="font-bold text-gray-900 text-lg mb-1">
+                          {testimonial.name}
+                        </p>
+                        <p className="text-sm text-gray-600 mb-1">{testimonial.role}</p>
+                        <p className="text-sm text-primary-orange font-semibold">{testimonial.company}</p>
+                      </div>
                     </div>
 
-                    {/* Rating stars */}
-                    <div className="flex gap-1 mb-6">
-                      {[...Array(testimonial.rating)].map((_, i) => (
-                        <span key={i} className="text-primary-orange text-xl">★</span>
-                      ))}
-                    </div>
-
-                    <p className="text-gray-700 leading-relaxed mb-8 flex-grow text-base">
-                      "{testimonial.content}"
-                    </p>
-
-                    <div className="border-t border-gray-200 pt-6 mt-auto">
-                      <p className="font-bold text-gray-900 mb-1 text-lg">
-                        {testimonial.name}
+                    {/* Right side - Content */}
+                    <div className="flex-1">
+                      {/* Rating stars */}
+                      <div className="flex gap-1 mb-4">
+                        {[...Array(testimonial.rating)].map((_, i) => (
+                          <span key={i} className="text-primary-orange text-lg">★</span>
+                        ))}
+                      </div>
+                      
+                      <p className="text-gray-700 leading-relaxed text-base lg:text-lg">
+                        "{testimonial.content}"
                       </p>
-                      <p className="text-sm text-gray-600 mb-2">{testimonial.role}</p>
-                      <p className="text-sm text-gray-700 font-semibold">{testimonial.company}</p>
                     </div>
                   </div>
                 </div>

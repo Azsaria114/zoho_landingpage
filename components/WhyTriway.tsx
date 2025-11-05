@@ -50,18 +50,18 @@ export default function WhyTriway() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {usps.map((usp, index) => {
               const Icon = usp.icon
               
               return (
                 <div
                   key={index}
-                  className="group bg-white border border-gray-200 rounded-lg p-8 hover:border-primary-orange hover:shadow-lg transition-all duration-300"
+                  className="group bg-white border border-gray-200 rounded-lg p-6 lg:p-8 hover:border-primary-orange hover:shadow-lg transition-all duration-300"
                 >
                   <div className="flex flex-col h-full">
                     {/* Icon */}
-                    <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary-orange transition-colors duration-300">
+                    <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mb-5 group-hover:bg-primary-orange transition-colors duration-300 flex-shrink-0">
                       <Icon className="w-6 h-6 text-gray-700 group-hover:text-white transition-colors" />
                     </div>
                     
