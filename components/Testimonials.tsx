@@ -9,6 +9,7 @@ const testimonials = [
     role: 'CEO',
     content: 'Triway transformed our entire business operations with Zoho. The implementation was seamless, and their ongoing support is exceptional. Our productivity has increased by 40% since going live.',
     rating: 5,
+    featured: true,
   },
   {
     name: 'Sarah Johnson',
@@ -28,46 +29,67 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="py-20 bg-gradient-to-b from-white to-neutral-white">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            What Our <span className="text-primary-orange">Clients Say</span>
+    <section id="testimonials" className="py-24 bg-gradient-to-b from-white via-neutral-white to-white relative overflow-hidden">
+      {/* Background decorative elements */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-primary-orange/5 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary-green/5 rounded-full blur-3xl"></div>
+      
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="text-center mb-20">
+          <div className="inline-block px-4 py-2 bg-primary-orange/10 rounded-full mb-6">
+            <span className="text-primary-orange font-semibold text-sm">Client Success Stories</span>
+          </div>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+            What Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-orange to-primary-green">Clients Say</span>
           </h2>
-          <p className="text-xl text-gray-600">
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
             Trusted by businesses across the UAE
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {testimonials.map((testimonial, index) => (
-            <div
-              key={index}
-              className="bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transition-all border border-gray-100 relative"
-            >
-              {/* Quote icon */}
-              <div className="absolute top-6 right-6 w-12 h-12 bg-primary-orange/10 rounded-full flex items-center justify-center">
-                <Quote className="w-6 h-6 text-primary-orange" />
-              </div>
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+          {testimonials.map((testimonial, index) => {
+            const isFeatured = testimonial.featured
+            return (
+              <div
+                key={index}
+                className={`group relative rounded-3xl overflow-hidden transition-all duration-500 transform hover:-translate-y-3 ${
+                  isFeatured
+                    ? 'lg:col-span-1 lg:row-span-2 bg-gradient-to-br from-primary-orange/10 to-primary-green/10 border-2 border-primary-orange/30 shadow-2xl'
+                    : 'bg-white border border-gray-100 shadow-lg hover:shadow-2xl'
+                }`}
+              >
+                <div className={`p-8 lg:p-10 h-full flex flex-col ${isFeatured ? 'lg:p-12' : ''}`}>
+                  {/* Quote icon with gradient background */}
+                  <div className={`w-14 h-14 ${isFeatured ? 'lg:w-16 lg:h-16' : ''} bg-gradient-to-br from-primary-orange to-primary-green rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
+                    <Quote className={`${isFeatured ? 'w-8 h-8 lg:w-10 lg:h-10' : 'w-7 h-7'} text-white`} />
+                  </div>
 
-              {/* Rating stars */}
-              <div className="flex gap-1 mb-4">
-                {[...Array(testimonial.rating)].map((_, i) => (
-                  <span key={i} className="text-primary-orange text-xl">★</span>
-                ))}
-              </div>
+                  {/* Rating stars */}
+                  <div className="flex gap-1 mb-6">
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <span key={i} className="text-primary-orange text-xl lg:text-2xl">★</span>
+                    ))}
+                  </div>
 
-              <p className="text-gray-700 leading-relaxed mb-6 italic">
-                "{testimonial.content}"
-              </p>
+                  <p className={`text-gray-700 leading-relaxed mb-8 flex-grow ${isFeatured ? 'text-lg lg:text-xl' : 'text-base'}`}>
+                    "{testimonial.content}"
+                  </p>
 
-              <div className="border-t border-gray-100 pt-4">
-                <p className="font-semibold text-gray-900">{testimonial.name}</p>
-                <p className="text-sm text-gray-600">{testimonial.role}</p>
-                <p className="text-sm text-primary-orange font-medium">{testimonial.company}</p>
+                  <div className="border-t border-gray-200 pt-6">
+                    <p className={`font-bold text-gray-900 mb-1 ${isFeatured ? 'text-xl' : 'text-lg'}`}>
+                      {testimonial.name}
+                    </p>
+                    <p className="text-sm text-gray-600 mb-2">{testimonial.role}</p>
+                    <p className="text-sm text-primary-orange font-semibold">{testimonial.company}</p>
+                  </div>
+                  
+                  {/* Decorative gradient */}
+                  <div className="absolute bottom-0 right-0 w-48 h-48 bg-gradient-to-br from-primary-orange/5 to-primary-green/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

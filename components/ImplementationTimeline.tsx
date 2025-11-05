@@ -1,88 +1,136 @@
 'use client'
 
+import { Search, Map, Plug, Rocket, BookOpen, LifeBuoy } from 'lucide-react'
+
 const steps = [
   {
+    icon: Search,
     number: '01',
     title: 'Discovery',
     description: 'Understanding your business needs, goals, and current processes.',
+    color: 'from-primary-orange to-primary-green',
   },
   {
+    icon: Map,
     number: '02',
     title: 'Mapping',
     description: 'Creating a detailed implementation roadmap tailored to your requirements.',
+    color: 'from-primary-green to-primary-blue',
   },
   {
+    icon: Plug,
     number: '03',
     title: 'Integration',
     description: 'Seamlessly connecting Zoho with your existing systems and workflows.',
+    color: 'from-primary-blue to-primary-violet',
   },
   {
+    icon: Rocket,
     number: '04',
     title: 'Go-Live',
     description: 'Deploying your Zoho solution with minimal disruption to operations.',
+    color: 'from-primary-violet to-primary-orange',
   },
   {
+    icon: BookOpen,
     number: '05',
     title: 'Training',
     description: 'Comprehensive training sessions to empower your team with new tools.',
+    color: 'from-primary-orange to-primary-blue',
   },
   {
+    icon: LifeBuoy,
     number: '06',
     title: 'Support',
     description: 'Ongoing support and optimization to ensure continued success.',
+    color: 'from-primary-green to-primary-violet',
   },
 ]
 
 export default function ImplementationTimeline() {
   return (
-    <section className="py-20 bg-gradient-to-br from-primary-blue/5 via-white to-primary-green/5">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Our <span className="text-primary-orange">Implementation</span> Process
+    <section className="py-24 bg-gradient-to-br from-primary-blue/5 via-white to-primary-green/5 relative overflow-hidden">
+      {/* Background decorative circles */}
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary-orange/10 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-primary-green/10 rounded-full blur-3xl"></div>
+      
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="text-center mb-20">
+          <div className="inline-block px-4 py-2 bg-primary-blue/10 rounded-full mb-6">
+            <span className="text-primary-blue font-semibold text-sm">Our Process</span>
+          </div>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+            Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-orange to-primary-green">Implementation</span> Process
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
             A proven 6-step approach to ensure your Zoho transformation success
           </p>
         </div>
 
-        <div className="max-w-6xl mx-auto">
-          {/* Desktop Timeline */}
-          <div className="hidden lg:grid grid-cols-6 gap-4">
-            {steps.map((step, index) => (
-              <div key={index} className="relative">
-                {/* Connector line */}
-                {index < steps.length - 1 && (
-                  <div className="absolute top-12 left-full w-full h-0.5 bg-gradient-to-r from-primary-orange to-primary-green z-0 transform translate-x-2"></div>
-                )}
-                
-                <div className="relative bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-all border border-gray-100">
-                  <div className="text-4xl font-bold text-primary-orange mb-3">{step.number}</div>
-                  <h3 className="text-lg font-bold text-gray-900 mb-2">{step.title}</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">{step.description}</p>
-                </div>
-              </div>
-            ))}
+        <div className="max-w-7xl mx-auto">
+          {/* Desktop Timeline with connecting lines */}
+          <div className="hidden lg:block relative">
+            {/* Horizontal connecting line */}
+            <div className="absolute top-24 left-0 right-0 h-1 bg-gradient-to-r from-primary-orange via-primary-green to-primary-blue opacity-20"></div>
+            
+            <div className="grid grid-cols-6 gap-6 relative">
+              {steps.map((step, index) => {
+                const Icon = step.icon
+                return (
+                  <div key={index} className="relative">
+                    {/* Vertical line from step to horizontal line */}
+                    <div className="absolute top-0 left-1/2 w-0.5 h-24 bg-gradient-to-b from-transparent via-primary-orange/50 to-transparent"></div>
+                    
+                    {/* Step card */}
+                    <div className="relative bg-white rounded-3xl p-6 shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 border border-gray-100 group">
+                      {/* Icon with gradient */}
+                      <div className={`w-16 h-16 bg-gradient-to-br ${step.color} rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg mx-auto`}>
+                        <Icon className="w-8 h-8 text-white" />
+                      </div>
+                      
+                      {/* Number badge */}
+                      <div className={`absolute -top-4 left-1/2 transform -translate-x-1/2 w-12 h-12 bg-gradient-to-br ${step.color} rounded-full flex items-center justify-center shadow-lg`}>
+                        <span className="text-white font-bold text-sm">{step.number}</span>
+                      </div>
+                      
+                      <h3 className="text-lg font-bold text-gray-900 mb-3 text-center">{step.title}</h3>
+                      <p className="text-sm text-gray-600 leading-relaxed text-center">{step.description}</p>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
           </div>
 
           {/* Mobile/Tablet Timeline */}
-          <div className="lg:hidden space-y-6">
-            {steps.map((step, index) => (
-              <div key={index} className="flex gap-4">
-                <div className="flex-shrink-0">
-                  <div className="w-16 h-16 bg-gradient-to-br from-primary-orange to-primary-green rounded-full flex items-center justify-center">
-                    <span className="text-white font-bold text-lg">{step.number}</span>
-                  </div>
+          <div className="lg:hidden space-y-8">
+            {steps.map((step, index) => {
+              const Icon = step.icon
+              return (
+                <div key={index} className="flex gap-6 relative">
+                  {/* Vertical line */}
                   {index < steps.length - 1 && (
-                    <div className="w-0.5 h-full bg-gradient-to-b from-primary-orange to-primary-green mx-auto mt-2"></div>
+                    <div className={`absolute left-8 top-20 w-1 h-full bg-gradient-to-b ${step.color} opacity-30`}></div>
                   )}
+                  
+                  {/* Icon circle */}
+                  <div className="flex-shrink-0 relative z-10">
+                    <div className={`w-16 h-16 bg-gradient-to-br ${step.color} rounded-full flex items-center justify-center shadow-lg`}>
+                      <Icon className="w-8 h-8 text-white" />
+                    </div>
+                    <div className={`absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-br ${step.color} rounded-full flex items-center justify-center text-white text-xs font-bold shadow-md`}>
+                      {step.number}
+                    </div>
+                  </div>
+                  
+                  {/* Content card */}
+                  <div className="flex-1 bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                    <h3 className="text-xl font-bold text-gray-900 mb-2">{step.title}</h3>
+                    <p className="text-gray-600 leading-relaxed">{step.description}</p>
+                  </div>
                 </div>
-                <div className="flex-1 bg-white p-6 rounded-xl shadow-md border border-gray-100">
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">{step.title}</h3>
-                  <p className="text-gray-600 leading-relaxed">{step.description}</p>
-                </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </div>
