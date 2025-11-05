@@ -49,12 +49,9 @@ const products = [
 ]
 
 export default function ZohoProducts() {
-  const featuredProduct = products.find(p => p.featured) || products[0]
-  const otherProducts = products.filter(p => !p.featured)
-  
   return (
-    <section id="products" className="py-16 lg:py-24 bg-gray-50 relative overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="products" className="py-16 lg:py-24 bg-white relative">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           {/* Header */}
           <div className="text-center mb-12 lg:mb-16">
@@ -66,139 +63,37 @@ export default function ZohoProducts() {
             </p>
           </div>
 
-          {/* Grid Layout: Large Card + 2x2 Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Large Vertical Card (Left - 2 rows) */}
-            <div className="lg:col-span-1 lg:row-span-2">
-              <div className={`h-full bg-gradient-to-br ${featuredProduct.gradient} rounded-2xl p-8 lg:p-10 flex flex-col justify-between text-white relative overflow-hidden group`}>
-                {/* Decorative elements */}
-                <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
-                <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/10 rounded-full blur-xl"></div>
-                
-                <div className="relative z-10">
-                  <div className="text-sm font-semibold mb-4 opacity-90">Featured Product</div>
-                  <div className={`inline-flex items-center justify-center w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl mb-6`}>
-                    {(() => {
-                      const Icon = featuredProduct.icon
-                      return <Icon className="w-8 h-8 text-white" />
-                    })()}
+          {/* Clean Grid Layout */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {products.map((product, index) => {
+              const Icon = product.icon
+              
+              return (
+                <div
+                  key={index}
+                  className="group relative bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all duration-300 overflow-hidden"
+                >
+                  {/* Top gradient accent bar */}
+                  <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${product.gradient}`}></div>
+                  
+                  {/* Icon */}
+                  <div className={`w-12 h-12 bg-gradient-to-br ${product.gradient} rounded-lg flex items-center justify-center mb-4 shadow-sm`}>
+                    <Icon className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-3xl lg:text-4xl font-bold mb-4">
-                    {featuredProduct.name}
+                  
+                  {/* Title */}
+                  <h3 className="text-xl font-bold text-gray-900 mb-3">
+                    {product.name}
                   </h3>
-                  <p className="text-lg opacity-90 leading-relaxed mb-6">
-                    {featuredProduct.description}
+                  
+                  {/* Description */}
+                  <p className="text-gray-600 text-sm leading-relaxed">
+                    {product.description}
                   </p>
-                  <a href="#contact" className="inline-flex items-center gap-2 bg-white text-primary-orange px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-all">
-                    Learn More <ArrowRight className="w-5 h-5" />
-                  </a>
                 </div>
-              </div>
-            </div>
-
-            {/* 2x2 Grid (Right) */}
-            <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {/* Top Row */}
-              {otherProducts.slice(0, 2).map((product, idx) => {
-                const Icon = product.icon
-                const isPromo = idx === 1
-                return isPromo ? (
-                  <div key={idx} className={`bg-gradient-to-br ${product.gradient} rounded-2xl p-6 text-white relative overflow-hidden group`}>
-                    <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full blur-xl"></div>
-                    <div className="relative z-10">
-                      <div className="text-sm font-semibold mb-2 opacity-90">Popular Choice</div>
-                      <div className={`inline-flex items-center justify-center w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl mb-4`}>
-                        <Icon className="w-6 h-6 text-white" />
-                      </div>
-                      <h3 className="text-xl font-bold mb-2">
-                        {product.name}
-                      </h3>
-                      <p className="text-sm opacity-90 leading-relaxed">
-                        {product.description}
-                      </p>
-                    </div>
-                  </div>
-                ) : (
-                  <div key={idx} className="group relative bg-white rounded-2xl p-6 hover:shadow-xl transition-all duration-300 overflow-hidden">
-                    <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${product.gradient}`}></div>
-                    <div className={`w-12 h-12 bg-gradient-to-br ${product.gradient} rounded-xl flex items-center justify-center mb-4`}>
-                      <Icon className="w-6 h-6 text-white" />
-                    </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-2">
-                      {product.name}
-                    </h3>
-                    <p className="text-gray-600 text-sm leading-relaxed">
-                      {product.description}
-                    </p>
-                  </div>
-                )
-              })}
-
-              {/* Bottom Row */}
-              {otherProducts.slice(2, 4).map((product, idx) => {
-                const Icon = product.icon
-                const isPromo = idx === 0
-                return isPromo ? (
-                  <div key={idx + 2} className={`bg-gradient-to-br ${product.gradient} rounded-2xl p-6 text-white relative overflow-hidden group`}>
-                    <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/10 rounded-full blur-xl"></div>
-                    <div className="relative z-10">
-                      <div className="text-sm font-semibold mb-2 opacity-90">Special Offer</div>
-                      <div className={`inline-flex items-center justify-center w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl mb-4`}>
-                        <Icon className="w-6 h-6 text-white" />
-                      </div>
-                      <h3 className="text-xl font-bold mb-2">
-                        {product.name}
-                      </h3>
-                      <p className="text-sm opacity-90 leading-relaxed">
-                        {product.description}
-                      </p>
-                    </div>
-                  </div>
-                ) : (
-                  <div key={idx + 2} className="group relative bg-white rounded-2xl p-6 hover:shadow-xl transition-all duration-300 overflow-hidden">
-                    <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${product.gradient}`}></div>
-                    <div className={`w-12 h-12 bg-gradient-to-br ${product.gradient} rounded-xl flex items-center justify-center mb-4`}>
-                      <Icon className="w-6 h-6 text-white" />
-                    </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-2">
-                      {product.name}
-                    </h3>
-                    <p className="text-gray-600 text-sm leading-relaxed">
-                      {product.description}
-                    </p>
-                  </div>
-                )
-              })}
-            </div>
+              )
+            })}
           </div>
-
-          {/* Additional Products Row */}
-          {otherProducts.length > 4 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
-              {otherProducts.slice(4).map((product, index) => {
-                const Icon = product.icon
-                return (
-                  <div
-                    key={index}
-                    className="group relative bg-white border border-gray-200 rounded-xl p-6 hover:border-primary-orange hover:shadow-lg transition-all duration-300"
-                  >
-                    <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${product.gradient} rounded-t-xl`}></div>
-                    <div className="flex flex-col h-full pt-2">
-                      <div className={`inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br ${product.gradient} rounded-xl mb-4 shadow-md`}>
-                        <Icon className="w-6 h-6 text-white" />
-                      </div>
-                      <h3 className="text-xl font-bold text-gray-900 mb-3">
-                        {product.name}
-                      </h3>
-                      <p className="text-gray-600 leading-relaxed text-sm flex-grow">
-                        {product.description}
-                      </p>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          )}
         </div>
       </div>
     </section>

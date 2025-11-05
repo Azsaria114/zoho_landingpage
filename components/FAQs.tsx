@@ -44,12 +44,7 @@ export default function FAQs() {
   }
 
   return (
-    <section id="faq" className="py-20 lg:py-28 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 right-1/4 w-64 h-64 bg-primary-orange/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 left-1/4 w-72 h-72 bg-primary-green/5 rounded-full blur-3xl"></div>
-      </div>
+    <section id="faq" className="py-16 lg:py-24 bg-gray-50 relative">
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-4xl mx-auto">

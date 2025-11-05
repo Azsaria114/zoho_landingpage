@@ -25,12 +25,7 @@ export default function SpecialOffer() {
   }
 
   return (
-    <section id="contact" className="py-20 lg:py-28 bg-gradient-to-b from-white via-gray-50 to-white relative overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-1/4 w-96 h-96 bg-primary-orange/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-1/4 w-80 h-80 bg-primary-green/5 rounded-full blur-3xl"></div>
-      </div>
+    <section id="contact" className="py-16 lg:py-24 bg-gray-50 relative">
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-6xl mx-auto">

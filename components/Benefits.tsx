@@ -35,12 +35,7 @@ const benefits = [
 
 export default function Benefits() {
   return (
-    <section id="services" className="py-20 lg:py-28 bg-gradient-to-b from-white to-gray-50 relative overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 right-10 w-72 h-72 bg-primary-orange/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 left-10 w-80 h-80 bg-primary-green/5 rounded-full blur-3xl"></div>
-      </div>
+    <section id="services" className="py-16 lg:py-24 bg-white relative">
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-7xl mx-auto">
