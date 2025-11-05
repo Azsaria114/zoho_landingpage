@@ -2,7 +2,7 @@
 
 export default function Hero() {
   return (
-    <section className="relative pt-32 pb-20 overflow-hidden bg-gradient-to-br from-neutral-white via-white to-primary-orange/5">
+    <section className="relative pt-28 pb-20 lg:pt-32 lg:pb-24 overflow-hidden bg-gradient-to-r from-primary-orange/5 via-white to-primary-green/5">
       {/* Background decorative circles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-20 -left-20 w-96 h-96 bg-primary-orange/20 rounded-full blur-3xl"></div>
@@ -13,7 +13,7 @@ export default function Hero() {
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-5 lg:mb-6 leading-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-5 lg:mb-6 leading-[1.1] tracking-tight">
             Drive Digital Transformation with{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-orange to-primary-green">
               Zoho
@@ -36,7 +36,7 @@ export default function Hero() {
           </div>
 
           {/* Trust indicators */}
-          <div className="mt-8 lg:mt-16 flex flex-wrap justify-center items-center gap-6 lg:gap-8 text-xs sm:text-sm text-gray-600 px-4">
+          <div className="mt-8 lg:mt-16 flex flex-wrap justify-center items-center gap-6 lg:gap-8 text-xs sm:text-sm text-gray-500 px-4">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-primary-green rounded-full"></div>
               <span>Official Zoho Partner</span>
