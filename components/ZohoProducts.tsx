@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import { Users, DollarSign, UserCheck, Briefcase, BarChart3, Headphones, Building2 } from 'lucide-react'
 
 const products = [
@@ -49,71 +48,48 @@ const products = [
 ]
 
 export default function ZohoProducts() {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
-
   return (
-    <section id="products" className="py-20 lg:py-28 bg-gradient-to-b from-neutral-white to-white relative overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-primary-orange/5 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary-green/5 rounded-full blur-3xl"></div>
-      
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-12 lg:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-3 lg:mb-4">
-            Complete Zoho <span className="text-primary-orange">Product Suite</span>
-          </h2>
-          <p className="text-lg lg:text-xl text-gray-600 max-w-2xl mx-auto">
-            Comprehensive solutions for every aspect of your business
-          </p>
-        </div>
+    <section id="products" className="py-20 lg:py-28 bg-gray-50">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12 lg:mb-16">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              Zoho <span className="text-primary-orange">Product Suite</span>
+            </h2>
+            <p className="text-lg lg:text-xl text-gray-600 max-w-2xl mx-auto">
+              Comprehensive solutions for every aspect of your business
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 lg:gap-6 max-w-7xl mx-auto">
-          {products.map((product, index) => {
-            const Icon = product.icon
-            const isHovered = hoveredIndex === index
-            
-            return (
-              <div
-                key={index}
-                onMouseEnter={() => setHoveredIndex(index)}
-                onMouseLeave={() => setHoveredIndex(null)}
-                className="group relative bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 overflow-hidden cursor-pointer"
-              >
-                {/* Gradient overlay on hover */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${product.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}></div>
-                
-                {/* Circular decoration */}
-                <div className={`absolute -top-10 -right-10 w-32 h-32 bg-gradient-to-br ${product.gradient} rounded-full opacity-10 blur-2xl group-hover:opacity-20 transition-opacity`}></div>
-                
-                <div className="relative z-10 p-6 lg:p-8 min-h-[260px] lg:min-h-[280px] flex flex-col">
-                  {/* Icon */}
-                  <div className={`mb-4 transition-colors duration-300 ${
-                    isHovered ? 'text-white' : 'text-primary-blue'
-                  }`}>
-                    <div className={`w-14 h-14 lg:w-16 lg:h-16 rounded-full bg-gradient-to-br ${product.gradient} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
-                      <Icon className="w-7 h-7 lg:w-8 lg:h-8 text-white" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {products.map((product, index) => {
+              const Icon = product.icon
+              
+              return (
+                <div
+                  key={index}
+                  className="group bg-white border border-gray-200 rounded-lg p-6 hover:border-primary-orange hover:shadow-lg transition-all duration-300"
+                >
+                  <div className="flex flex-col h-full">
+                    {/* Icon */}
+                    <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary-orange transition-colors duration-300">
+                      <Icon className="w-6 h-6 text-gray-700 group-hover:text-white transition-colors" />
                     </div>
+                    
+                    {/* Title */}
+                    <h3 className="text-xl font-bold text-gray-900 mb-3">
+                      {product.name}
+                    </h3>
+                    
+                    {/* Description */}
+                    <p className="text-gray-600 leading-relaxed text-sm lg:text-base flex-grow">
+                      {product.description}
+                    </p>
                   </div>
-                  
-                  {/* Title */}
-                  <h3 className={`text-lg lg:text-xl font-bold mb-3 transition-colors duration-300 ${
-                    isHovered ? 'text-white' : 'text-gray-900'
-                  }`}>
-                    {product.name}
-                  </h3>
-                  
-                  {/* Description */}
-                  <p className={`text-sm lg:text-base leading-relaxed transition-all duration-300 mt-auto ${
-                    isHovered 
-                      ? 'text-white/90 opacity-100' 
-                      : 'text-gray-600 opacity-0 group-hover:opacity-100'
-                  }`}>
-                    {product.description}
-                  </p>
                 </div>
-              </div>
-            )
-          })}
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>

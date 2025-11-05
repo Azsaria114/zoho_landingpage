@@ -44,21 +44,14 @@ export default function FAQs() {
   }
 
   return (
-    <section id="faq" className="py-24 bg-gradient-to-br from-white via-neutral-white to-white relative overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-primary-blue/5 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-primary-green/5 rounded-full blur-3xl"></div>
-      
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="faq" className="py-20 lg:py-28 bg-gray-50">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12 lg:mb-20">
-            <div className="inline-block px-4 py-2 bg-primary-blue/10 rounded-full mb-5 lg:mb-6">
-              <span className="text-primary-blue font-semibold text-sm">Got Questions?</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4 lg:mb-6 leading-tight">
-              Frequently Asked <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-orange to-primary-green">Questions</span>
+          <div className="text-center mb-12 lg:mb-16">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              Frequently Asked <span className="text-primary-orange">Questions</span>
             </h2>
-            <p className="text-lg lg:text-xl text-gray-600 max-w-2xl mx-auto px-4">
+            <p className="text-lg lg:text-xl text-gray-600 max-w-2xl mx-auto">
               Everything you need to know about Zoho and our services
             </p>
           </div>
@@ -71,36 +64,35 @@ export default function FAQs() {
               return (
                 <div
                   key={index}
-                  className={`group relative bg-white rounded-2xl border-2 overflow-hidden transition-all duration-500 ${
+                  className={`bg-white border border-gray-200 rounded-lg overflow-hidden transition-all duration-300 ${
                     isOpen 
-                      ? 'border-primary-orange shadow-2xl' 
-                      : 'border-gray-200 shadow-lg hover:shadow-xl hover:border-primary-orange/50'
+                      ? 'border-primary-orange shadow-lg' 
+                      : 'hover:border-gray-300'
                   }`}
                 >
-                  {/* Gradient background when open */}
-                  {isOpen && (
-                    <div className={`absolute inset-0 bg-gradient-to-br ${faq.gradient} opacity-5 pointer-events-none`}></div>
-                  )}
-                  
                   <button
                     onClick={() => toggleFAQ(index)}
-                    className="w-full px-5 lg:px-6 xl:px-8 py-5 lg:py-6 text-left flex items-start gap-4 lg:gap-5 hover:bg-gray-50/50 transition-colors relative z-10"
+                    className="w-full px-6 py-5 text-left flex items-start gap-5 hover:bg-gray-50 transition-colors"
                   >
                     {/* Icon */}
-                    <div className={`flex-shrink-0 w-12 h-12 lg:w-14 lg:h-14 rounded-xl bg-gradient-to-br ${faq.gradient} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}>
-                      <Icon className="w-6 h-6 lg:w-7 lg:h-7 text-white" />
+                    <div className={`flex-shrink-0 w-12 h-12 rounded-lg bg-gray-100 flex items-center justify-center transition-colors ${
+                      isOpen ? 'bg-primary-orange' : ''
+                    }`}>
+                      <Icon className={`w-6 h-6 transition-colors ${
+                        isOpen ? 'text-white' : 'text-gray-700'
+                      }`} />
                     </div>
                     
                     <div className="flex-1 min-w-0 pr-4">
-                      <h3 className={`text-base lg:text-lg xl:text-xl font-bold text-gray-900 mb-2 transition-colors ${
+                      <h3 className={`text-lg font-bold text-gray-900 mb-2 transition-colors ${
                         isOpen ? 'text-primary-orange' : ''
                       }`}>
                         {faq.question}
                       </h3>
                       
                       {isOpen && (
-                        <div className="mt-3 lg:mt-4 animate-fadeIn">
-                          <p className="text-sm lg:text-base text-gray-600 leading-relaxed">
+                        <div className="mt-3">
+                          <p className="text-base text-gray-600 leading-relaxed">
                             {faq.answer}
                           </p>
                         </div>
@@ -109,11 +101,11 @@ export default function FAQs() {
                     
                     {/* Chevron icon */}
                     <div className="flex-shrink-0">
-                      <div className={`w-9 h-9 lg:w-10 lg:h-10 rounded-full bg-gray-100 flex items-center justify-center transition-all duration-500 ${
-                        isOpen ? 'bg-primary-orange/10 rotate-180' : 'group-hover:bg-primary-orange/5'
+                      <div className={`w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center transition-all duration-300 ${
+                        isOpen ? 'bg-primary-orange/10 rotate-180' : ''
                       }`}>
                         <ChevronDown
-                          className={`w-4 h-4 lg:w-5 lg:h-5 transition-colors duration-300 ${
+                          className={`w-5 h-5 transition-colors ${
                             isOpen ? 'text-primary-orange' : 'text-gray-600'
                           }`}
                         />

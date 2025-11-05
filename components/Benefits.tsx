@@ -35,44 +35,48 @@ const benefits = [
 
 export default function Benefits() {
   return (
-    <section id="services" className="py-20 lg:py-28 bg-gradient-to-br from-neutral-white via-white to-primary-orange/5 relative overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary-green/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary-blue/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
-      
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-6 max-w-7xl mx-auto">
-          {benefits.map((benefit, index) => {
-            const Icon = benefit.icon
-            return (
-              <div
-                key={index}
-                className="group relative bg-white rounded-3xl p-6 lg:p-8 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100 overflow-hidden"
-              >
-                {/* Animated gradient border on hover */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${benefit.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl blur-xl`}></div>
-                
-                <div className="relative z-10 flex flex-col h-full">
-                  {/* Icon with gradient background */}
-                  <div className={`w-14 h-14 lg:w-16 lg:h-16 bg-gradient-to-br ${benefit.color} rounded-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
-                    <Icon className="w-7 h-7 lg:w-8 lg:h-8 text-white" />
+    <section id="services" className="py-20 lg:py-28 bg-white">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12 lg:mb-16">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              Why Choose <span className="text-primary-orange">Triway</span>
+            </h2>
+            <p className="text-lg lg:text-xl text-gray-600 max-w-2xl mx-auto">
+              Trusted Zoho implementation partner for UAE businesses
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {benefits.map((benefit, index) => {
+              const Icon = benefit.icon
+              return (
+                <div
+                  key={index}
+                  className="group bg-white border border-gray-200 rounded-lg p-8 hover:border-primary-orange transition-all duration-300 hover:shadow-lg"
+                >
+                  <div className="flex flex-col h-full">
+                    {/* Icon with simple background */}
+                    <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary-orange transition-colors duration-300">
+                      <Icon className="w-6 h-6 text-gray-700 group-hover:text-white transition-colors" />
+                    </div>
+                    
+                    {/* Stat number */}
+                    <div className="text-4xl lg:text-5xl font-bold text-gray-900 mb-2">
+                      {benefit.stat}
+                    </div>
+                    
+                    <h3 className="text-xl font-bold text-gray-900 mb-3">
+                      {benefit.title}
+                    </h3>
+                    <p className="text-gray-600 leading-relaxed text-sm lg:text-base flex-grow">
+                      {benefit.description}
+                    </p>
                   </div>
-                  
-                  {/* Large stat number */}
-                  <div className={`text-5xl lg:text-6xl font-black mb-3 bg-gradient-to-br ${benefit.color} bg-clip-text text-transparent leading-none`}>
-                    {benefit.stat}
-                  </div>
-                  
-                  <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-3 group-hover:text-primary-orange transition-colors">
-                    {benefit.title}
-                  </h3>
-                  <p className="text-gray-600 leading-relaxed text-sm lg:text-base flex-grow">
-                    {benefit.description}
-                  </p>
                 </div>
-              </div>
-            )
-          })}
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>
