@@ -12,46 +12,76 @@ export default function Hero() {
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 leading-tight">
-            Drive Digital Transformation with{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-orange to-primary-green">
-              Zoho
-            </span>
-            <br />
-            <span className="text-gray-800">UAE's Trusted Partner</span>
-          </h1>
-          
-          <p className="text-xl sm:text-2xl text-gray-600 mb-10 max-w-3xl mx-auto leading-relaxed">
-            Automate workflows, scale efficiently, and transform your business with Triway's expert Zoho team.
-          </p>
+        <div className="grid lg:grid-cols-2 gap-12 items-center min-h-[600px]">
+          {/* Left Column - Content */}
+          <div className="text-center lg:text-left">
+            <div className="inline-block mb-4 px-4 py-2 bg-primary-orange/10 rounded-full border border-primary-orange/20">
+              <span className="text-primary-orange font-semibold text-sm">Official Zoho Partner UAE</span>
+            </div>
+            
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 leading-tight">
+              Drive Digital Transformation with{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-orange to-primary-green">
+                Zoho
+              </span>
+              <br />
+              <span className="text-gray-800">UAE's Trusted Partner</span>
+            </h1>
+            
+            <p className="text-xl sm:text-2xl text-gray-600 mb-8 leading-relaxed">
+              Automate workflows, scale efficiently, and transform your business with Triway's expert Zoho team.
+            </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <a href="#contact" className="bg-primary-orange text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-opacity-90 transition-all transform hover:scale-105 shadow-lg hover:shadow-xl inline-block">
-              Get Started Today
-            </a>
-            <a href="#services" className="border-2 border-primary-orange text-primary-orange px-8 py-4 rounded-lg font-semibold text-lg hover:bg-primary-orange hover:text-white transition-all inline-block">
-              Learn More
-            </a>
+            <div className="flex flex-col sm:flex-row gap-4 mb-12 lg:justify-start justify-center">
+              <a href="#contact" className="bg-primary-orange text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-opacity-90 transition-all transform hover:scale-105 shadow-lg hover:shadow-xl inline-block text-center">
+                Get Started Today
+              </a>
+              <a href="#services" className="border-2 border-primary-orange text-primary-orange px-8 py-4 rounded-lg font-semibold text-lg hover:bg-primary-orange hover:text-white transition-all inline-block text-center">
+                Learn More
+              </a>
+            </div>
+
+            {/* Trust indicators - Grid layout */}
+            <div className="grid grid-cols-2 gap-4 text-sm text-gray-600">
+              <div className="flex items-center gap-2 bg-white/50 p-3 rounded-lg backdrop-blur-sm">
+                <div className="w-3 h-3 bg-primary-green rounded-full animate-pulse"></div>
+                <span className="font-medium">Official Partner</span>
+              </div>
+              <div className="flex items-center gap-2 bg-white/50 p-3 rounded-lg backdrop-blur-sm">
+                <div className="w-3 h-3 bg-primary-green rounded-full animate-pulse"></div>
+                <span className="font-medium">50+ Apps</span>
+              </div>
+              <div className="flex items-center gap-2 bg-white/50 p-3 rounded-lg backdrop-blur-sm">
+                <div className="w-3 h-3 bg-primary-green rounded-full animate-pulse"></div>
+                <span className="font-medium">UAE-Based</span>
+              </div>
+              <div className="flex items-center gap-2 bg-white/50 p-3 rounded-lg backdrop-blur-sm">
+                <div className="w-3 h-3 bg-primary-green rounded-full animate-pulse"></div>
+                <span className="font-medium">24/7 Support</span>
+              </div>
+            </div>
           </div>
 
-          {/* Trust indicators */}
-          <div className="mt-16 flex flex-wrap justify-center items-center gap-8 text-sm text-gray-600">
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-primary-green rounded-full"></div>
-              <span>Official Zoho Partner</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-primary-green rounded-full"></div>
-              <span>50+ Zoho Apps</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-primary-green rounded-full"></div>
-              <span>UAE-Based Support</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-primary-green rounded-full"></div>
-              <span>24/7 Assistance</span>
+          {/* Right Column - Visual Elements */}
+          <div className="relative hidden lg:block">
+            <div className="relative w-full h-full min-h-[500px]">
+              {/* Large central circle */}
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-br from-primary-orange to-primary-green rounded-full opacity-20 blur-3xl"></div>
+              
+              {/* Rotating circles */}
+              <div className="absolute top-10 right-10 w-32 h-32 border-4 border-primary-orange/30 rounded-full animate-spin-slow"></div>
+              <div className="absolute bottom-20 left-10 w-40 h-40 border-4 border-primary-blue/30 rounded-full animate-spin-slow-reverse"></div>
+              
+              {/* Floating elements */}
+              <div className="absolute top-1/4 left-1/4 w-20 h-20 bg-primary-green/30 rounded-full blur-xl animate-pulse"></div>
+              <div className="absolute bottom-1/4 right-1/4 w-24 h-24 bg-primary-violet/30 rounded-full blur-xl animate-pulse delay-300"></div>
+              
+              {/* Concentric circles */}
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                <div className="w-48 h-48 border-2 border-primary-orange/20 rounded-full"></div>
+                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 border-2 border-primary-green/20 rounded-full"></div>
+                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-gradient-to-br from-primary-orange to-primary-green rounded-full"></div>
+              </div>
             </div>
           </div>
         </div>
