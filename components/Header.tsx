@@ -9,36 +9,36 @@ export default function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm">
       <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
           <div className="flex-shrink-0">
             <div className="flex items-center">
-              <div className="w-10 h-10 bg-gradient-to-br from-primary-orange to-primary-green rounded-full flex items-center justify-center">
-                <span className="text-white font-bold text-xl">T</span>
+              <div className="w-9 h-9 lg:w-10 lg:h-10 bg-gradient-to-br from-primary-orange to-primary-green rounded-full flex items-center justify-center">
+                <span className="text-white font-bold text-lg lg:text-xl">T</span>
               </div>
-              <span className="ml-3 text-xl font-bold text-gray-900">Triway Technologies</span>
+              <span className="ml-2 lg:ml-3 text-base lg:text-xl font-bold text-gray-900">Triway Technologies</span>
             </div>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            <a href="#services" className="text-gray-700 hover:text-primary-orange transition-colors">
+          <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
+            <a href="#services" className="text-sm lg:text-base text-gray-700 hover:text-primary-orange transition-colors font-medium">
               Services
             </a>
-            <a href="#products" className="text-gray-700 hover:text-primary-orange transition-colors">
+            <a href="#products" className="text-sm lg:text-base text-gray-700 hover:text-primary-orange transition-colors font-medium">
               Products
             </a>
-            <a href="#why-us" className="text-gray-700 hover:text-primary-orange transition-colors">
+            <a href="#why-us" className="text-sm lg:text-base text-gray-700 hover:text-primary-orange transition-colors font-medium">
               Why Triway
             </a>
-            <a href="#testimonials" className="text-gray-700 hover:text-primary-orange transition-colors">
+            <a href="#testimonials" className="text-sm lg:text-base text-gray-700 hover:text-primary-orange transition-colors font-medium">
               Testimonials
             </a>
-            <a href="#faq" className="text-gray-700 hover:text-primary-orange transition-colors">
+            <a href="#faq" className="text-sm lg:text-base text-gray-700 hover:text-primary-orange transition-colors font-medium">
               FAQ
             </a>
-            <a href="#contact" className="bg-primary-orange text-white px-6 py-2.5 rounded-lg font-semibold hover:bg-opacity-90 transition-all transform hover:scale-105 inline-block">
-              Book Free Zoho Session
+            <a href="#contact" className="bg-primary-orange text-white px-5 lg:px-6 py-2 lg:py-2.5 rounded-lg font-semibold text-sm lg:text-base hover:bg-opacity-90 transition-all transform hover:scale-105 inline-block whitespace-nowrap">
+              Book Free Session
             </a>
           </div>
 

@@ -5,8 +5,8 @@ import { Mail, Phone, MapPin, Linkedin, Twitter, Facebook } from 'lucide-react'
 export default function Footer() {
   return (
     <footer className="bg-gray-900 text-gray-300">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mb-10 lg:mb-12">
           {/* Company Info */}
           <div>
             <div className="flex items-center mb-4">
@@ -76,15 +76,15 @@ export default function Footer() {
         </div>
 
         {/* Secondary CTA */}
-        <div className="border-t border-gray-800 pt-8 mb-8">
-          <div className="bg-gradient-to-r from-primary-orange to-primary-green rounded-2xl p-8 text-center">
-            <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
+        <div className="border-t border-gray-800 pt-6 lg:pt-8 mb-6 lg:mb-8">
+          <div className="bg-gradient-to-r from-primary-orange to-primary-green rounded-2xl p-6 lg:p-8 text-center">
+            <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-3 lg:mb-4">
               Ready to Transform Your Business?
             </h3>
-            <p className="text-white/90 mb-6 text-lg">
+            <p className="text-white/90 mb-5 lg:mb-6 text-base lg:text-lg max-w-2xl mx-auto">
               Connect with Triway's Zoho experts and discover how we can help you achieve your goals.
             </p>
-            <a href="#contact" className="bg-white text-primary-orange px-8 py-4 rounded-lg font-semibold text-lg hover:bg-opacity-90 transition-all transform hover:scale-105 inline-block">
+            <a href="#contact" className="bg-white text-primary-orange px-6 lg:px-8 py-3 lg:py-4 rounded-lg font-semibold text-base lg:text-lg hover:bg-opacity-90 transition-all transform hover:scale-105 inline-block">
               Schedule a Free Consultation
             </a>
           </div>
