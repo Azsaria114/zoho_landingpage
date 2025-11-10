@@ -101,25 +101,11 @@ export default function WhyTriway() {
         <div className="absolute left-1/2 bottom-[-120px] h-72 w-72 -translate-x-1/2 rounded-full bg-[rgba(255,111,31,0.16)] blur-[220px]" />
         <div
           className="absolute left-[4%] top-[22%] h-28 w-60 -rotate-4 rounded-[36px] border-2 border-transparent"
-          style={{
-            padding: '1px',
-            background: 'linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06)) padding-box, linear-gradient(135deg, rgba(40,86,163,0.5), rgba(15,163,107,0.5)) border-box',
-            backgroundClip: 'padding-box, border-box',
-            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-            WebkitMaskComposite: 'xor',
-            maskComposite: 'exclude',
-          }}
+          style={{ borderImage: 'linear-gradient(135deg, rgba(40,86,163,0.5), rgba(15,163,107,0.5)) 1', backgroundColor: 'rgba(255,255,255,0.16)' }}
         />
         <div
           className="absolute right-[6%] bottom-[18%] h-24 w-52 rotate-6 rounded-[32px] border-2 border-transparent"
-        style={{
-            padding: '1px',
-            background: 'linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08)) padding-box, linear-gradient(135deg, rgba(255,111,31,0.5), rgba(15,163,107,0.5)) border-box',
-            backgroundClip: 'padding-box, border-box',
-            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-            WebkitMaskComposite: 'xor',
-            maskComposite: 'exclude',
-          }}
+          style={{ borderImage: 'linear-gradient(135deg, rgba(255,111,31,0.5), rgba(15,163,107,0.5)) 1', backgroundColor: 'rgba(255,255,255,0.14)' }}
         />
       </div>
 
@@ -132,15 +118,7 @@ export default function WhyTriway() {
           <div className="flex flex-col gap-8 rounded-[34px] border border-white/70 bg-white/95 p-8 shadow-[0_26px_56px_rgba(15,23,42,0.08)]">
             <div className="space-y-4">
               <span
-                className="inline-flex items-center gap-2 rounded-full border-2 border-transparent bg-white px-4 py-1 text-[11px] font-medium uppercase tracking-[0.3em] text-primary-orange"
-                style={{
-                  background:
-                    'linear-gradient(135deg, rgba(255,255,255,0.92), rgba(255,255,255,0.84)) padding-box, linear-gradient(135deg, rgba(255,111,31,0.5), rgba(15,163,107,0.5), rgba(40,86,163,0.5)) border-box',
-                  backgroundClip: 'padding-box, border-box',
-                  WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-                  WebkitMaskComposite: 'xor',
-                  maskComposite: 'exclude',
-                }}
+                className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white px-4 py-1 text-[11px] font-medium uppercase tracking-[0.3em] text-primary-orange"
               >
                 <Sparkles className="h-4 w-4" /> Why Triway
               </span>
@@ -177,15 +155,7 @@ export default function WhyTriway() {
             <div>
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-transparent px-5 py-2 text-sm font-medium text-primary-orange shadow-[0_12px_28px_rgba(255,111,31,0.18)] transition-transform duration-300 hover:-translate-y-0.5"
-                style={{
-                  background:
-                    'linear-gradient(135deg, rgba(255,255,255,0.96), rgba(255,255,255,0.88)) padding-box, linear-gradient(135deg, rgba(255,111,31,0.55), rgba(15,163,107,0.55), rgba(40,86,163,0.55)) border-box',
-                  backgroundClip: 'padding-box, border-box',
-                  WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-                  WebkitMaskComposite: 'xor',
-                  maskComposite: 'exclude',
-                }}
+                className="inline-flex items-center gap-2 rounded-full border border-primary-orange/25 bg-white px-5 py-2 text-sm font-medium text-primary-orange shadow-[0_12px_28px_rgba(255,111,31,0.18)] transition-transform duration-300 hover:-translate-y-0.5"
               >
                 Explore engagement models
                 <ArrowRight className="h-4 w-4" />
@@ -197,15 +167,7 @@ export default function WhyTriway() {
             <div className="space-y-6">
               <div className="space-y-3">
                 <span
-                  className="inline-flex items-center gap-2 rounded-full border-2 border-transparent px-3 py-1 text-[11px] font-medium uppercase tracking-[0.24em] text-primary-blue"
-                  style={{
-                    background:
-                      'linear-gradient(135deg, rgba(255,255,255,0.92), rgba(246,249,255,0.82)) padding-box, linear-gradient(135deg, rgba(40,86,163,0.55), rgba(15,163,107,0.55), rgba(255,111,31,0.55)) border-box',
-                    backgroundClip: 'padding-box, border-box',
-                    WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-                    WebkitMaskComposite: 'xor',
-                    maskComposite: 'exclude',
-                  }}
+                  className="inline-flex items-center gap-2 rounded-full border border-primary-blue/30 bg-primary-blue/5 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.24em] text-primary-blue"
                 >
                   Proven Framework
                 </span>

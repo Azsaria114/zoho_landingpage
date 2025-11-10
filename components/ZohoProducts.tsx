@@ -91,25 +91,11 @@ export default function ZohoProducts() {
         <div className="absolute inset-x-0 bottom-0 h-[160px] bg-[radial-gradient(circle_at_bottom,rgba(4,10,20,0.55),transparent_70%)]" />
         <div
            className="absolute left-[6%] top-[18%] h-28 w-56 -rotate-3 rounded-[30px] border-2 border-transparent"
-           style={{
-             padding: '1px',
-             background: 'linear-gradient(135deg, rgba(11,27,50,0.25), rgba(11,27,50,0.12)) padding-box, linear-gradient(135deg, rgba(40,86,163,0.55), rgba(15,163,107,0.55)) border-box',
-             backgroundClip: 'padding-box, border-box',
-             WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-             WebkitMaskComposite: 'xor',
-             maskComposite: 'exclude',
-           }}
+           style={{ borderColor: 'rgba(255,255,255,0.18)', borderWidth: '1px', backgroundColor: 'rgba(8,18,36,0.2)' }}
          />
         <div
           className="absolute right-[8%] bottom-[20%] h-24 w-48 rotate-6 rounded-[30px] border-2 border-transparent"
-          style={{
-            padding: '1px',
-            background: 'linear-gradient(135deg, rgba(12,32,64,0.3), rgba(12,32,64,0.18)) padding-box, linear-gradient(135deg, rgba(255,111,31,0.55), rgba(15,163,107,0.55)) border-box',
-            backgroundClip: 'padding-box, border-box',
-            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-            WebkitMaskComposite: 'xor',
-            maskComposite: 'exclude',
-          }}
+          style={{ borderColor: 'rgba(255,255,255,0.18)', borderWidth: '1px', backgroundColor: 'rgba(15,163,107,0.18)' }}
         />
         <div
           className="absolute right-[8%] bottom-[20%] h-24 w-48 rotate-6 rounded-[30px] border-2 border-transparent"
@@ -128,17 +114,7 @@ export default function ZohoProducts() {
         <div className={`mx-auto max-w-4xl text-center transition-all duration-700 ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}>
-          <span
-            className="inline-flex items-center gap-3 rounded-full border-2 border-transparent bg-white/10 px-5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.32em] text-primary-green"
-            style={{
-              background:
-                'linear-gradient(135deg, rgba(8,18,36,0.75), rgba(8,18,36,0.55)) padding-box, linear-gradient(135deg, rgba(255,111,31,0.5), rgba(15,163,107,0.5), rgba(40,86,163,0.5)) border-box',
-              backgroundClip: 'padding-box, border-box',
-              WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-              WebkitMaskComposite: 'xor',
-              maskComposite: 'exclude',
-            }}
-          >
+          <span className="inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.32em] text-primary-green">
             <Image src="https://www.zohowebstatic.com/sites/zweb/images/commonroot/zoho-logo.png" alt="Zoho" width={96} height={32} className="h-5 w-auto object-contain" />
             Product Suite
           </span>

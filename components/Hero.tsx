@@ -23,41 +23,18 @@ export default function Hero() {
         <div className="absolute left-[6%] bottom-[-120px] h-[260px] w-[260px] rounded-full bg-[rgba(255,111,31,0.08)] blur-[120px]" />
         <div
           className="absolute left-[12%] top-[34%] h-24 w-48 -rotate-6 rounded-[26px] border-2 border-transparent"
-          style={{
-            padding: '1px',
-            background: 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.04)) padding-box, linear-gradient(135deg, rgba(40,86,163,0.6), rgba(15,163,107,0.6)) border-box',
-            backgroundClip: 'padding-box, border-box',
-            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-            WebkitMaskComposite: 'xor',
-            maskComposite: 'exclude',
-          }}
+          style={{ borderImage: 'linear-gradient(135deg, rgba(40,86,163,0.55), rgba(15,163,107,0.55)) 1', backgroundColor: 'rgba(255,255,255,0.08)' }}
         />
         <div
           className="absolute right-[8%] top-[46%] h-20 w-40 rotate-6 rounded-[26px] border-2 border-transparent"
-          style={{
-            padding: '1px',
-            background: 'linear-gradient(135deg, rgba(15,163,107,0.1), rgba(40,86,163,0.18)) padding-box, linear-gradient(135deg, rgba(255,111,31,0.6), rgba(40,86,163,0.6)) border-box',
-            backgroundClip: 'padding-box, border-box',
-            WebkitMask:
-              'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-            WebkitMaskComposite: 'xor',
-            maskComposite: 'exclude',
-          }}
+          style={{ borderImage: 'linear-gradient(135deg, rgba(255,111,31,0.6), rgba(40,86,163,0.55)) 1', backgroundColor: 'rgba(255,255,255,0.06)' }}
         />
       </div>
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-[880px] flex-col items-center text-center gap-6">
           <div
-            className="inline-flex items-center gap-3 rounded-full border-2 border-transparent bg-white/90 px-5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500 shadow-[0_14px_32px_rgba(15,23,42,0.08)]"
-            style={{
-              background:
-                'linear-gradient(135deg, rgba(255,255,255,0.8), rgba(255,255,255,0.6)) padding-box, linear-gradient(135deg, rgba(255,111,31,0.45), rgba(15,163,107,0.45), rgba(40,86,163,0.45)) border-box',
-              backgroundClip: 'padding-box, border-box',
-              WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-              WebkitMaskComposite: 'xor',
-              maskComposite: 'exclude',
-            }}
+            className="inline-flex items-center gap-3 rounded-full border border-white/70 bg-white/95 px-5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500 shadow-[0_14px_32px_rgba(15,23,42,0.08)]"
           >
             <Image src="https://www.zohowebstatic.com/sites/zweb/images/commonroot/zoho-logo.png" alt="Zoho" width={96} height={32} className="h-6 w-auto object-contain" />
             <span>Enterprise Partner</span>

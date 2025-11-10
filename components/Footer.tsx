@@ -26,28 +26,8 @@ export default function Footer() {
         <div className="pattern-grid-light" />
         <div className="absolute left-[-18%] top-[-40px] h-72 w-72 rounded-full bg-[rgba(40,86,163,0.16)] blur-[210px]" />
         <div className="absolute right-[-20%] bottom-[-60px] h-80 w-80 rounded-full bg-[rgba(255,111,31,0.18)] blur-[220px]" />
-        <div
-          className="absolute left-[12%] top-[30%] h-20 w-48 -rotate-4 rounded-[24px] border-2 border-transparent"
-          style={{
-            padding: '1px',
-            background: 'linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.12)) padding-box, linear-gradient(135deg, rgba(40,86,163,0.5), rgba(15,163,107,0.5)) border-box',
-            backgroundClip: 'padding-box, border-box',
-            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-            WebkitMaskComposite: 'xor',
-            maskComposite: 'exclude',
-          }}
-        />
-        <div
-          className="absolute right-[15%] bottom-[26%] h-18 w-40 rotate-5 rounded-[24px] border-2 border-transparent"
-          style={{
-            padding: '1px',
-            background: 'linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1)) padding-box, linear-gradient(135deg, rgba(255,111,31,0.5), rgba(15,163,107,0.5)) border-box',
-            backgroundClip: 'padding-box, border-box',
-            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-            WebkitMaskComposite: 'xor',
-            maskComposite: 'exclude',
-          }}
-        />
+        <div className="absolute left-[12%] top-[30%] h-20 w-48 -rotate-4 rounded-[24px] border border-white/20 bg-white/30" />
+        <div className="absolute right-[15%] bottom-[26%] h-18 w-40 rotate-5 rounded-[24px] border border-white/18 bg-white/20" />
       </div>
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-8 py-10 lg:flex-row lg:items-start lg:justify-between">

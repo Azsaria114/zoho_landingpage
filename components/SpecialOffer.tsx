@@ -34,43 +34,18 @@ export default function SpecialOffer() {
         <div className="absolute right-[-14%] bottom-0 h-72 w-72 rounded-full bg-[rgba(255,111,31,0.18)] blur-[220px]" />
         <div
           className="absolute left-[10%] top-[32%] h-24 w-48 -rotate-4 rounded-[28px] border-2 border-transparent"
-          style={{
-            padding: '1px',
-            background: 'linear-gradient(135deg, rgba(255,255,255,0.24), rgba(255,255,255,0.12)) padding-box, linear-gradient(135deg, rgba(40,86,163,0.5), rgba(15,163,107,0.5)) border-box',
-            backgroundClip: 'padding-box, border-box',
-            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-            WebkitMaskComposite: 'xor',
-            maskComposite: 'exclude',
-          }}
+          style={{ borderColor: 'rgba(255,255,255,0.2)', borderWidth: '1px', backgroundColor: 'rgba(255,255,255,0.18)' }}
         />
         <div
           className="absolute right-[12%] bottom-[18%] h-24 w-52 rotate-5 rounded-[30px] border-2 border-transparent"
-          style={{
-            padding: '1px',
-            background: 'linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.1)) padding-box, linear-gradient(135deg, rgba(255,111,31,0.5), rgba(15,163,107,0.5)) border-box',
-            backgroundClip: 'padding-box, border-box',
-            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-            WebkitMaskComposite: 'xor',
-            maskComposite: 'exclude',
-          }}
+          style={{ borderColor: 'rgba(255,255,255,0.2)', borderWidth: '1px', backgroundColor: 'rgba(255,111,31,0.15)' }}
         />
       </div>
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl rounded-[26px] border border-slate-200 bg-white p-8 shadow-[0_18px_46px_rgba(15,23,42,0.08)] lg:p-12">
           <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
             <div className="space-y-6">
-              <span
-                className="inline-flex items-center gap-2 rounded-full border-2 border-transparent bg-primary-orange/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.28em] text-primary-orange animate-float-slow"
-                style={{
-                  animationDelay: '0.4s',
-                  background:
-                    'linear-gradient(135deg, rgba(255,247,242,0.9), rgba(255,241,232,0.8)) padding-box, linear-gradient(135deg, rgba(255,111,31,0.5), rgba(15,163,107,0.5), rgba(40,86,163,0.5)) border-box',
-                  backgroundClip: 'padding-box, border-box',
-                  WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-                  WebkitMaskComposite: 'xor',
-                  maskComposite: 'exclude',
-                }}
-              >
+              <span className="inline-flex items-center gap-2 rounded-full border border-primary-orange/30 bg-primary-orange/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.28em] text-primary-orange animate-float-slow" style={{ animationDelay: '0.4s' }}>
                 <Sparkles className="h-4 w-4" /> Free Consultation
               </span>
               <div className="space-y-4">

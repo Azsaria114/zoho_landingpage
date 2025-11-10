@@ -122,41 +122,17 @@ export default function Testimonials() {
         <div className="absolute right-[-14%] bottom-6 h-72 w-72 rounded-full bg-[rgba(255,111,31,0.2)] blur-[230px]" />
         <div
           className="absolute left-[10%] bottom-[16%] h-24 w-48 -rotate-3 rounded-[28px] border-2 border-transparent"
-          style={{
-            padding: '1px',
-            background: 'linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.12)) padding-box, linear-gradient(135deg, rgba(40,86,163,0.5), rgba(15,163,107,0.5)) border-box',
-            backgroundClip: 'padding-box, border-box',
-            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-            WebkitMaskComposite: 'xor',
-            maskComposite: 'exclude',
-          }}
+          style={{ borderColor: 'rgba(255,255,255,0.22)', borderWidth: '1px', backgroundColor: 'rgba(255,255,255,0.18)' }}
         />
         <div
           className="absolute right-[12%] top-[28%] h-20 w-44 rotate-6 rounded-[26px] border-2 border-transparent"
-          style={{
-            padding: '1px',
-            background: 'linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.1)) padding-box, linear-gradient(135deg, rgba(255,111,31,0.5), rgba(15,163,107,0.5)) border-box',
-            backgroundClip: 'padding-box, border-box',
-            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-            WebkitMaskComposite: 'xor',
-            maskComposite: 'exclude',
-          }}
+          style={{ borderColor: 'rgba(255,255,255,0.18)', borderWidth: '1px', backgroundColor: 'rgba(255,255,255,0.1)' }}
         />
       </div>
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl text-center space-y-4">
-          <span
-            className="inline-flex items-center justify-center rounded-full border-2 border-transparent bg-white/90 px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.32em] text-primary-blue"
-            style={{
-              background:
-                'linear-gradient(135deg, rgba(255,255,255,0.92), rgba(255,255,255,0.84)) padding-box, linear-gradient(135deg, rgba(40,86,163,0.5), rgba(15,163,107,0.5), rgba(255,111,31,0.5)) border-box',
-              backgroundClip: 'padding-box, border-box',
-              WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-              WebkitMaskComposite: 'xor',
-              maskComposite: 'exclude',
-            }}
-          >
+          <span className="inline-flex items-center justify-center rounded-full border border-primary-blue/25 bg-white px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.32em] text-primary-blue">
             Testimonials
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-[42px] font-medium text-primary-navy">

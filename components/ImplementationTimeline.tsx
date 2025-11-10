@@ -51,7 +51,7 @@ const steps = [
 export default function ImplementationTimeline() {
   const [isVisible, setIsVisible] = useState(false)
   const sectionRef = useRef<HTMLElement>(null)
-
+  
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -61,18 +61,18 @@ export default function ImplementationTimeline() {
       },
       { threshold: 0.2 }
     )
-
+    
     if (sectionRef.current) {
       observer.observe(sectionRef.current)
     }
-
+    
     return () => {
       if (sectionRef.current) {
         observer.unobserve(sectionRef.current)
       }
     }
   }, [])
-
+  
   return (
     <section ref={sectionRef} id="process" className="relative overflow-hidden bg-gradient-to-br from-[#0F1B35] via-[#132B4A] to-[#0A1F33] py-24 text-white">
       <div className="absolute inset-0 -z-10">
@@ -81,43 +81,19 @@ export default function ImplementationTimeline() {
         <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[rgba(255,111,31,0.5)] to-transparent" />
         <div
           className="absolute left-[6%] top-[24%] h-24 w-52 -rotate-4 rounded-[28px] border-2 border-transparent"
-          style={{
-            padding: '1px',
-            background: 'linear-gradient(135deg, rgba(12,36,68,0.3), rgba(12,36,68,0.16)) padding-box, linear-gradient(135deg, rgba(40,86,163,0.55), rgba(15,163,107,0.55)) border-box',
-            backgroundClip: 'padding-box, border-box',
-            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-            WebkitMaskComposite: 'xor',
-            maskComposite: 'exclude',
-          }}
+          style={{ borderColor: 'rgba(255,255,255,0.22)', borderWidth: '1px', backgroundColor: 'rgba(12,36,68,0.2)' }}
         />
         <div
           className="absolute right-[8%] bottom-[22%] h-24 w-48 rotate-5 rounded-[28px] border-2 border-transparent"
-          style={{
-            padding: '1px',
-            background: 'linear-gradient(135deg, rgba(9,23,45,0.25), rgba(9,23,45,0.14)) padding-box, linear-gradient(135deg, rgba(255,111,31,0.55), rgba(15,163,107,0.55)) border-box',
-            backgroundClip: 'padding-box, border-box',
-            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-            WebkitMaskComposite: 'xor',
-            maskComposite: 'exclude',
-          }}
+          style={{ borderColor: 'rgba(255,255,255,0.2)', borderWidth: '1px', backgroundColor: 'rgba(9,23,45,0.18)' }}
         />
-      </div>
-
+                            </div>
+                            
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         <div className={`mx-auto max-w-4xl text-center transition-all duration-700 ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}>
-          <span
-            className="inline-flex items-center gap-3 rounded-full border-2 border-transparent bg-white/10 px-4 py-1 text-[11px] font-medium uppercase tracking-[0.32em] text-primary-orange"
-            style={{
-              background:
-                'linear-gradient(135deg, rgba(12,32,64,0.55), rgba(12,32,64,0.4)) padding-box, linear-gradient(135deg, rgba(255,111,31,0.55), rgba(15,163,107,0.55), rgba(40,86,163,0.55)) border-box',
-              backgroundClip: 'padding-box, border-box',
-              WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-              WebkitMaskComposite: 'xor',
-              maskComposite: 'exclude',
-            }}
-          >
+          <span className="inline-flex items-center gap-3 rounded-full border border-white/30 bg-white/15 px-4 py-1 text-[11px] font-medium uppercase tracking-[0.32em] text-primary-orange">
             Proven 6-Step Blueprint
           </span>
           <h2 className="mt-5 font-heading text-3xl sm:text-4xl md:text-[44px] font-medium text-white">
@@ -125,8 +101,8 @@ export default function ImplementationTimeline() {
           </h2>
           <p className="mx-auto mt-4 max-w-3xl text-base sm:text-lg text-slate-200">
             A proven 6-step approach that guides discovery, blueprinting, launch, and optimisation so your Zoho programme delivers measurable outcomes.
-          </p>
-        </div>
+                            </p>
+                          </div>
 
         <div className="relative mt-16">
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 xl:grid-cols-6">

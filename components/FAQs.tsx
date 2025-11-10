@@ -40,44 +40,14 @@ export default function FAQs() {
         <div className="absolute left-[-12%] top-[-40px] h-72 w-72 rounded-full bg-[rgba(40,86,163,0.45)] blur-[220px]" />
         <div className="absolute right-[-16%] bottom-[-60px] h-80 w-80 rounded-full bg-[rgba(255,111,31,0.42)] blur-[240px]" />
         <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[rgba(255,111,31,0.45)] to-transparent" />
-        <div
-          className="absolute left-[8%] top-[30%] h-24 w-56 -rotate-4 rounded-[28px] border-2 border-transparent"
-          style={{
-            padding: '1px',
-            background: 'linear-gradient(135deg, rgba(18,44,92,0.3), rgba(18,44,92,0.18)) padding-box, linear-gradient(135deg, rgba(40,86,163,0.55), rgba(15,163,107,0.55)) border-box',
-            backgroundClip: 'padding-box, border-box',
-            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-            WebkitMaskComposite: 'xor',
-            maskComposite: 'exclude',
-          }}
-        />
-        <div
-          className="absolute right-[10%] bottom-[22%] h-22 w-52 rotate-6 rounded-[28px] border-2 border-transparent"
-          style={{
-            padding: '1px',
-            background: 'linear-gradient(135deg, rgba(18,44,92,0.28), rgba(18,44,92,0.14)) padding-box, linear-gradient(135deg, rgba(255,111,31,0.5), rgba(15,163,107,0.5)) border-box',
-            backgroundClip: 'padding-box, border-box',
-            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-            WebkitMaskComposite: 'xor',
-            maskComposite: 'exclude',
-          }}
-        />
+        <div className="absolute left-[8%] top-[30%] h-24 w-56 -rotate-4 rounded-[28px] border border-white/20 bg-white/10" />
+        <div className="absolute right-[10%] bottom-[22%] h-22 w-52 rotate-6 rounded-[28px] border border-white/18 bg-white/10" />
       </div>
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl">
           {/* Header */}
           <div className="mb-12 text-center lg:mb-16">
-            <span
-              className="inline-flex items-center justify-center rounded-full border-2 border-transparent bg-white/10 px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.28em] text-primary-green"
-              style={{
-                background:
-                  'linear-gradient(135deg, rgba(14,34,66,0.5), rgba(14,34,66,0.34)) padding-box, linear-gradient(135deg, rgba(40,86,163,0.55), rgba(15,163,107,0.55), rgba(255,111,31,0.55)) border-box',
-                backgroundClip: 'padding-box, border-box',
-                WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-                WebkitMaskComposite: 'xor',
-                maskComposite: 'exclude',
-              }}
-            >
+            <span className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.28em] text-primary-green">
               FAQs
             </span>
             <h2 className="mt-5 font-heading text-3xl sm:text-4xl md:text-[46px] font-medium text-white">
