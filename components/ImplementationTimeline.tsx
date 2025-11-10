@@ -87,6 +87,13 @@ export default function ImplementationTimeline() {
           className="absolute right-[8%] bottom-[22%] h-24 w-48 rotate-5 rounded-[28px] border-2 border-transparent"
           style={{ borderColor: 'rgba(255,255,255,0.2)', borderWidth: '1px', backgroundColor: 'rgba(9,23,45,0.18)' }}
         />
+        <div className="pattern-dots-light opacity-20" />
+         <div className="absolute left-[-16%] top-[-40px] h-72 w-72 rounded-full bg-[rgba(40,86,163,0.18)] blur-[200px] animate-gradient-shift" />
+         <div className="absolute right-[-18%] bottom-[-80px] h-80 w-80 rounded-full bg-[rgba(15,163,107,0.2)] blur-[210px] animate-gradient-shift delay-300" />
+         <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[rgba(255,111,31,0.24)] to-transparent" />
+        <div className="absolute inset-x-[-14%] top-[42%] h-[230px] rotate-1 rounded-[150px] bg-[linear-gradient(125deg,rgba(40,86,163,0.25),rgba(15,163,107,0.2),rgba(255,111,31,0.25))] opacity-45 blur-[150px]" />
+ 
+         {/* Zoho-inspired hollow rectangle */}
                             </div>
                             
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">

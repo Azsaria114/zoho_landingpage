@@ -55,15 +55,15 @@ const proofPoints = [
 const timelineSteps = [
   {
     title: 'Blueprint & Governance',
-    description: 'CxO-aligned KPIs, localisation requirements, and governance cadence designed up front.',
+    description: 'CxO outcomes, compliance checkpoints, and governance cadence co-created with your leadership.',
   },
   {
     title: 'Adoption-first Delivery',
-    description: 'Role-based enablement, SOPs, and analytics-backed change management for every function.',
+    description: 'Role-based enablement, SOPs, and success metrics that keep every function moving in lockstep.',
   },
   {
     title: 'Continuous Value Expansion',
-    description: 'Hypercare squads, quarterly value reviews, and co-innovation backlog for new capabilities.',
+    description: 'Hypercare pods evolve your Zoho stack with quarterly value reviews and a co-innovation backlog.',
   },
 ]
 
@@ -99,6 +99,9 @@ export default function WhyTriway() {
         <div className="absolute left-[-12%] top-0 h-72 w-72 rounded-full bg-[rgba(40,86,163,0.18)] blur-[220px]" />
         <div className="absolute right-[-10%] bottom-10 h-64 w-64 rounded-full bg-[rgba(15,163,107,0.16)] blur-[210px]" />
         <div className="absolute left-1/2 bottom-[-120px] h-72 w-72 -translate-x-1/2 rounded-full bg-[rgba(255,111,31,0.16)] blur-[220px]" />
+        <div className="absolute inset-x-[-12%] top-[38%] h-[240px] -rotate-2 rounded-[160px] bg-[linear-gradient(130deg,rgba(40,86,163,0.22),rgba(15,163,107,0.18),rgba(255,111,31,0.22))] opacity-45 blur-[150px]" />
+ 
+        {/* Zoho-inspired hollow rectangle */}
         <div
           className="absolute left-[4%] top-[22%] h-28 w-60 -rotate-4 rounded-[36px] border-2 border-transparent"
           style={{ borderImage: 'linear-gradient(135deg, rgba(40,86,163,0.5), rgba(15,163,107,0.5)) 1', backgroundColor: 'rgba(255,255,255,0.16)' }}
@@ -124,10 +127,10 @@ export default function WhyTriway() {
               </span>
               <div className="space-y-3">
                 <h2 className="font-heading text-[30px] sm:text-[38px] font-medium leading-tight text-primary-navy">
-                  Outcome-led Zoho transformations purpose-built for Indian enterprises
-              </h2>
+                  Why Indian enterprises partner with Triway for Zoho
+                </h2>
                 <p className="font-sans text-sm sm:text-base text-slate-600 leading-relaxed">
-                  We pair certified architects with localisation experts so every rollout stays compliant, adopted, and measurable from day one.
+                  Certified Zoho specialists, localisation strategists, and adoption coaches co-own every programme so your teams see value fast and stay compliant at scale.
                 </p>
               </div>
             </div>
@@ -138,7 +141,7 @@ export default function WhyTriway() {
                   key={title}
                   className="group relative overflow-hidden rounded-[24px] border border-slate-200/80 bg-white px-5 py-6 shadow-[0_18px_36px_rgba(15,23,42,0.08)] transition-transform duration-300 hover:-translate-y-1"
                 >
-                  <div className="absolute -top-6 -right-6 h-20 w-20 rounded-full bg-primary-blue/5 blur-2xl transition-opacity duration-300 group-hover:opacity-80" />
+                  <div className="absolute -top-6 -right-6 h-20 w-20 rounded-full bg-primary-blue/10 blur-2xl transition-opacity duration-300 group-hover:opacity-80" />
                   <div className="relative flex items-start gap-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-blue/10 text-primary-blue shadow-[0_10px_20px_rgba(40,86,163,0.14)]">
                       <Icon className="h-5 w-5" />
@@ -163,19 +166,25 @@ export default function WhyTriway() {
             </div>
             </div>
 
-          <div className="rounded-[32px] border border-slate-200/40 bg-gradient-to-br from-[rgba(18,44,92,0.08)] via-[rgba(40,86,163,0.18)] to-white px-7 py-9 text-primary-navy shadow-[0_28px_72px_rgba(11,27,50,0.16)]">
+          <div className="rounded-[32px] border border-slate-200/70 bg-gradient-to-br from-white via-[rgba(18,44,92,0.08)] to-white px-7 py-9 text-primary-navy shadow-[0_24px_60px_rgba(11,27,50,0.12)]">
             <div className="space-y-6">
               <div className="space-y-3">
                 <span
-                  className="inline-flex items-center gap-2 rounded-full border border-primary-blue/30 bg-primary-blue/5 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.24em] text-primary-blue"
+                  className="inline-flex items-center gap-2 rounded-full border border-transparent px-5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.28em] text-primary-blue"
+                  style={{
+                    background:
+                      'linear-gradient(0deg, rgba(255,255,255,0.96), rgba(255,255,255,0.96)) padding-box, linear-gradient(135deg, rgba(40,86,163,0.7), rgba(15,163,107,0.7), rgba(255,111,31,0.7)) border-box',
+                    backgroundClip: 'padding-box, border-box',
+                    boxShadow: '0 16px 30px rgba(15,23,42,0.12)',
+                  }}
                 >
                   Proven Framework
                 </span>
                 <h3 className="font-heading text-[22px] font-medium leading-tight">
-                  Discovery-to-value in three governed sprints
+                  Engagement playbook engineered for assured outcomes
                 </h3>
                 <p className="font-sans text-sm text-slate-600 leading-relaxed">
-                  Structured phases align KPIs, manage change, and keep adoption measurable across functions.
+                  Our governed delivery model keeps leadership aligned, change managed, and adoption measurable from mobilisation to hypercare.
                 </p>
                     </div>
 
@@ -191,11 +200,11 @@ export default function WhyTriway() {
               </div>
 
               <div className="mt-2 rounded-2xl border border-primary-blue/20 bg-primary-blue/5 px-4 py-4">
-                <p className="font-heading text-sm font-medium text-primary-navy">Included with every programme</p>
+                <p className="font-heading text-sm font-medium text-primary-navy">Every engagement includes</p>
                 <ul className="mt-2 space-y-2 text-xs text-slate-600">
-                  <li>• 24/7 command centre and hypercare pods</li>
-                  <li>• Quarterly value reviews with executive scorecards</li>
-                  <li>• Compliance-aligned adoption analytics</li>
+                  <li>• 24/7 Zoho command centre with dedicated pod</li>
+                  <li>• Quarterly value reviews and growth roadmaps</li>
+                  <li>• Adoption analytics aligned to Indian compliance</li>
                 </ul>
               </div>
             </div>

@@ -47,7 +47,16 @@ export default function FAQs() {
         <div className="mx-auto max-w-4xl">
           {/* Header */}
           <div className="mb-12 text-center lg:mb-16">
-            <span className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.28em] text-primary-green">
+            <span
+              className="inline-flex items-center justify-center rounded-full px-6 py-1.5 text-[11px] font-semibold uppercase tracking-[0.28em] text-white"
+              style={{
+                background:
+                  'linear-gradient(0deg, rgba(10,26,54,0.55), rgba(10,26,54,0.55)) padding-box, linear-gradient(135deg, rgba(64,118,201,0.9), rgba(27,196,135,0.9), rgba(255,142,72,0.9)) border-box',
+                border: '2px solid transparent',
+                backgroundClip: 'padding-box, border-box',
+                boxShadow: '0 20px 38px rgba(6,12,26,0.45)',
+              }}
+            >
               FAQs
             </span>
             <h2 className="mt-5 font-heading text-3xl sm:text-4xl md:text-[46px] font-medium text-white">

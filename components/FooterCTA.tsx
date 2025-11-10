@@ -25,8 +25,16 @@ export default function FooterCTA() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-white rounded-full border border-gray-200 shadow-sm mb-6">
-              <span className="text-xs font-semibold uppercase tracking-[0.28em] text-gray-500">Zoho Insights</span>
+            <div
+              className="inline-flex items-center gap-3 px-6 py-1.5 rounded-full border border-transparent text-primary-blue mb-6"
+              style={{
+                background:
+                  'linear-gradient(0deg, rgba(255,255,255,0.97), rgba(255,255,255,0.97)) padding-box, linear-gradient(135deg, rgba(40,86,163,0.65), rgba(15,163,107,0.65), rgba(255,111,31,0.65)) border-box',
+                backgroundClip: 'padding-box, border-box',
+                boxShadow: '0 16px 36px rgba(15,23,42,0.12)',
+              }}
+            >
+              <span className="text-xs font-semibold uppercase tracking-[0.28em]">Zoho Insights</span>
             </div>
             
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-gray-900 mb-4 leading-tight">
@@ -50,7 +58,11 @@ export default function FooterCTA() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email address"
                     required
-                    className="w-full pl-12 pr-5 py-4 rounded-xl border-2 border-gray-200 focus:border-primary-orange focus:ring-2 focus:ring-primary-orange/20 outline-none transition-all bg-white text-base"
+                    className="w-full pl-12 pr-5 py-4 rounded-xl border-2 border-transparent outline-none transition-all bg-white text-base focus:ring-2 focus:ring-primary-orange/20"
+                    style={{
+                      background:
+                        'linear-gradient(#ffffff,#ffffff) padding-box, linear-gradient(135deg, rgba(40,86,163,0.65), rgba(15,163,107,0.65), rgba(255,111,31,0.65)) border-box',
+                    }}
                   />
                 </div>
                 <button

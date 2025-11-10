@@ -120,6 +120,9 @@ export default function Testimonials() {
         <div className="pattern-grid-light" />
         <div className="absolute left-[-12%] top-10 h-64 w-64 rounded-full bg-[rgba(40,86,163,0.18)] blur-[210px]" />
         <div className="absolute right-[-14%] bottom-6 h-72 w-72 rounded-full bg-[rgba(255,111,31,0.2)] blur-[230px]" />
+        <div className="absolute inset-x-[-12%] top-[46%] h-[220px] rounded-[150px] bg-[linear-gradient(120deg,rgba(40,86,163,0.24),rgba(15,163,107,0.2),rgba(255,111,31,0.24))] opacity-50 blur-[140px]" />
+
+        {/* Zoho-inspired hollow rectangle */}
         <div
           className="absolute left-[10%] bottom-[16%] h-24 w-48 -rotate-3 rounded-[28px] border-2 border-transparent"
           style={{ borderColor: 'rgba(255,255,255,0.22)', borderWidth: '1px', backgroundColor: 'rgba(255,255,255,0.18)' }}
@@ -132,7 +135,15 @@ export default function Testimonials() {
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl text-center space-y-4">
-          <span className="inline-flex items-center justify-center rounded-full border border-primary-blue/25 bg-white px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.32em] text-primary-blue">
+          <span
+            className="inline-flex items-center justify-center rounded-full border border-transparent px-6 py-1.5 text-[11px] font-semibold uppercase tracking-[0.32em] text-primary-blue"
+            style={{
+              background:
+                'linear-gradient(0deg, rgba(255,255,255,0.98), rgba(255,255,255,0.98)) padding-box, linear-gradient(135deg, rgba(40,86,163,0.65), rgba(15,163,107,0.65), rgba(255,111,31,0.65)) border-box',
+              backgroundClip: 'padding-box, border-box',
+              boxShadow: '0 14px 30px rgba(15,23,42,0.12)',
+            }}
+          >
             Testimonials
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-[42px] font-medium text-primary-navy">

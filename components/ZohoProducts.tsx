@@ -85,9 +85,14 @@ export default function ZohoProducts() {
   return (
     <section ref={sectionRef} id="products" className="relative overflow-hidden bg-gradient-to-br from-[#0F1B35] via-[#132B4A] to-[#0A1F33] py-16 text-white">
       <div className="absolute inset-0 -z-10">
-        <div className="pattern-grid-light opacity-30" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(40,86,163,0.5),transparent_58%),radial-gradient(circle_at_bottom_right,rgba(255,111,31,0.45),transparent_62%),radial-gradient(circle_at_center,rgba(15,163,107,0.38),transparent_70%)]" />
-        <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[rgba(255,111,31,0.5)] to-transparent" />
+        <div className="pattern-grid-light opacity-20" />
+         <div className="absolute left-[-16%] top-[-40px] h-80 w-80 rounded-full bg-[rgba(40,86,163,0.25)] blur-[220px] animate-gradient-shift" />
+         <div className="absolute right-[-20%] bottom-[-60px] h-80 w-80 rounded-full bg-[rgba(15,163,107,0.25)] blur-[200px] animate-gradient-shift delay-300" />
+         <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[rgba(255,111,31,0.35)] to-transparent" />
+        <div className="absolute left-[-10%] right-[-10%] top-[35%] h-[220px] rotate-2 rounded-[120px] bg-[linear-gradient(120deg,rgba(40,86,163,0.28),rgba(15,163,107,0.22),rgba(255,111,31,0.28))] opacity-45 blur-[110px]" />
+ 
+         {/* Zoho-inspired hollow rectangle */}
+         <div className="absolute left-[5%] top-[120px] h-[100px] w-[200px] rounded-[30px] border border-white/20 bg-white/5 shadow-lg backdrop-blur-sm animate-float-slow" />
         <div className="absolute inset-x-0 bottom-0 h-[160px] bg-[radial-gradient(circle_at_bottom,rgba(4,10,20,0.55),transparent_70%)]" />
         <div
            className="absolute left-[6%] top-[18%] h-28 w-56 -rotate-3 rounded-[30px] border-2 border-transparent"

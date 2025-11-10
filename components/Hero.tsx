@@ -29,6 +29,14 @@ export default function Hero() {
           className="absolute right-[8%] top-[46%] h-20 w-40 rotate-6 rounded-[26px] border-2 border-transparent"
           style={{ borderImage: 'linear-gradient(135deg, rgba(255,111,31,0.6), rgba(40,86,163,0.55)) 1', backgroundColor: 'rgba(255,255,255,0.06)' }}
         />
+        <div className="absolute -left-[18%] top-[-120px] h-[420px] w-[420px] rounded-full bg-[rgba(255,158,107,0.28)] blur-[160px]" />
+        <div className="absolute right-[-20%] top-[-80px] h-[480px] w-[480px] rounded-full bg-[rgba(40,86,163,0.28)] blur-[180px]" />
+        <div className="absolute left-[10%] bottom-[-100px] h-[380px] w-[380px] rounded-full bg-[rgba(15,163,107,0.24)] blur-[170px]" />
+        <div className="absolute inset-x-[-120px] top-[140px] h-[260px] rounded-[140px] bg-[linear-gradient(125deg,rgba(40,86,163,0.32),rgba(15,163,107,0.28),rgba(255,111,31,0.32))] opacity-50 blur-[140px]" />
+
+        {/* Zoho-inspired hollow rectangle */}
+        <div className="absolute left-[15%] top-[180px] h-[100px] w-[200px] rounded-[30px] border border-white/50 bg-white/10 shadow-lg backdrop-blur-sm animate-float-slow" />
+        <div className="absolute right-[12%] bottom-[160px] h-[80px] w-[160px] rounded-[26px] border border-white/50 bg-white/10 shadow-lg backdrop-blur-sm animate-float-slow delay-300" />
       </div>
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
