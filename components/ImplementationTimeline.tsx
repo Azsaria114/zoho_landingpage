@@ -74,7 +74,7 @@ export default function ImplementationTimeline() {
   }, [])
   
   return (
-    <section ref={sectionRef} id="process" className="relative overflow-hidden bg-gradient-to-br from-[#0F1B35] via-[#132B4A] to-[#0A1F33] py-24 text-white">
+    <section ref={sectionRef} id="process" className="relative overflow-hidden bg-gradient-to-br from-[#F9FBFF] via-[#FFFFFF] to-[#FFF8F1] py-24">
       <div className="absolute inset-0 -z-10">
         <div className="pattern-grid-light opacity-30" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(40,86,163,0.45),transparent_60%),radial-gradient(circle_at_bottom_right,rgba(255,111,31,0.38),transparent_62%),radial-gradient(circle_at_center,rgba(15,163,107,0.32),transparent_70%)]" />
@@ -87,15 +87,17 @@ export default function ImplementationTimeline() {
           className="absolute right-[8%] bottom-[22%] h-24 w-48 rotate-5 rounded-[28px] border-2 border-transparent"
           style={{ borderColor: 'rgba(255,255,255,0.2)', borderWidth: '1px', backgroundColor: 'rgba(9,23,45,0.18)' }}
         />
-        <div className="pattern-dots-light opacity-20" />
-         <div className="absolute left-[-16%] top-[-40px] h-72 w-72 rounded-full bg-[rgba(40,86,163,0.18)] blur-[200px] animate-gradient-shift" />
-         <div className="absolute right-[-18%] bottom-[-80px] h-80 w-80 rounded-full bg-[rgba(15,163,107,0.2)] blur-[210px] animate-gradient-shift delay-300" />
-         <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[rgba(255,111,31,0.24)] to-transparent" />
-        <div className="absolute inset-x-[-14%] top-[42%] h-[230px] rotate-1 rounded-[150px] bg-[linear-gradient(125deg,rgba(40,86,163,0.25),rgba(15,163,107,0.2),rgba(255,111,31,0.25))] opacity-45 blur-[150px]" />
+        <div className="pattern-dots-light opacity-15" />
+        <div className="absolute left-[-16%] top-[-40px] h-72 w-72 rounded-full bg-[rgba(40,86,163,0.14)] blur-[200px] animate-gradient-shift" />
+        <div className="absolute right-[-18%] bottom-[-80px] h-80 w-80 rounded-full bg-[rgba(15,163,107,0.16)] blur-[210px] animate-gradient-shift delay-300" />
+        <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[rgba(255,111,31,0.18)] to-transparent" />
+        <div className="absolute inset-x-[-14%] top-[42%] h-[220px] rotate-1 rounded-[150px] bg-[linear-gradient(125deg,rgba(40,86,163,0.18),rgba(15,163,107,0.15),rgba(255,111,31,0.18))] opacity-40 blur-[160px]" />
  
          {/* Zoho-inspired hollow rectangle */}
-                            </div>
-                            
+         <div className="absolute left-[10%] top-[100px] h-[100px] w-[200px] rounded-[30px] border border-white/40 bg-white/40 shadow-lg backdrop-blur-sm animate-float-slow" />
+         <div className="absolute right-[8%] bottom-[120px] h-[80px] w-[160px] rounded-[26px] border border-white/40 bg-white/35 shadow-lg backdrop-blur-sm animate-float-slow delay-300" />
+      </div>
+
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         <div className={`mx-auto max-w-4xl text-center transition-all duration-700 ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
