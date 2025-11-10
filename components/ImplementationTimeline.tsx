@@ -102,23 +102,32 @@ export default function ImplementationTimeline() {
         <div className={`mx-auto max-w-4xl text-center transition-all duration-700 ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}>
-          <span className="inline-flex items-center gap-3 rounded-full border border-white/30 bg-white/15 px-4 py-1 text-[11px] font-medium uppercase tracking-[0.32em] text-primary-orange">
+          <span
+            className="inline-flex items-center gap-3 rounded-full border border-transparent px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.32em] text-primary-blue shadow-[0_12px_24px_rgba(15,23,42,0.12)]"
+            style={{
+              background:
+                'linear-gradient(#ffffff,#ffffff) padding-box, linear-gradient(135deg, rgba(40,86,163,0.5), rgba(15,163,107,0.45), rgba(255,111,31,0.5)) border-box',
+              border: '1px solid transparent',
+              backgroundOrigin: 'border-box',
+              backgroundClip: 'padding-box, border-box',
+            }}
+          >
             Proven 6-Step Blueprint
           </span>
-          <h2 className="mt-5 font-heading text-3xl sm:text-4xl md:text-[44px] font-medium text-white">
+          <h2 className="mt-5 font-heading text-3xl sm:text-4xl md:text-[44px] font-medium text-primary-navy">
             Our Zoho Transformation Journey
           </h2>
-          <p className="mx-auto mt-4 max-w-3xl text-base sm:text-lg text-slate-200">
+          <p className="mx-auto mt-4 max-w-3xl text-base sm:text-lg text-slate-600">
             A proven 6-step approach that guides discovery, blueprinting, launch, and optimisation so your Zoho programme delivers measurable outcomes.
-                            </p>
-                          </div>
+          </p>
+        </div>
 
         <div className="relative mt-16">
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 xl:grid-cols-6">
             {steps.map(({ title, description, icon: Icon, accent }, index) => (
               <article
                 key={title}
-                className={`group relative flex flex-col items-center rounded-[28px] border border-white/20 bg-gradient-to-br from-white via-white/90 to-white/95 px-7 pb-10 pt-14 text-center text-slate-900 shadow-[0_28px_70px_rgba(5,16,33,0.35)] transition-all duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_34px_86px_rgba(5,16,33,0.45)] ${
+                className={`group relative flex flex-col items-center rounded-[28px] border border-white/30 bg-gradient-to-br from-white via-[#FBFEFF] to-white px-7 pb-10 pt-14 text-center text-slate-900 shadow-[0_28px_70px_rgba(5,16,33,0.28)] transition-all duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_34px_86px_rgba(5,16,33,0.38)] ${
                   isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
                 }`}
                 style={{ transitionDelay: `${index * 80}ms` }}
