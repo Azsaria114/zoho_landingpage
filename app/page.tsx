@@ -7,6 +7,7 @@ import ImplementationTimeline from '@/components/ImplementationTimeline'
 import SpecialOffer from '@/components/SpecialOffer'
 import FAQs from '@/components/FAQs'
 import Testimonials from '@/components/Testimonials'
+import FooterCTA from '@/components/FooterCTA'
 import Footer from '@/components/Footer'
 
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
       <SpecialOffer />
       <Testimonials />
       <FAQs />
+      <FooterCTA />
       <Footer />
     </main>
   )

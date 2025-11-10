@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Gift, Send, Sparkles, ArrowRight } from 'lucide-react'
+import Image from 'next/image'
+import { Gift, ShieldCheck, Sparkles, ArrowRight } from 'lucide-react'
 
 export default function SpecialOffer() {
   const [formData, setFormData] = useState({
@@ -25,56 +26,84 @@ export default function SpecialOffer() {
   }
 
   return (
-    <section id="contact" className="py-16 lg:py-24 bg-gray-50 relative">
-
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            {/* Left side - Content */}
-            <div className="order-2 lg:order-1">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-primary-orange/10 to-primary-green/10 rounded-full mb-6 border border-primary-orange/20">
-                <Sparkles className="w-4 h-4 text-primary-orange" />
-                <span className="text-sm font-semibold text-primary-orange">Free Consultation</span>
+    <section id="contact" className="relative overflow-hidden bg-gradient-to-br from-[#F7FAFF] via-[#FFFFFF] to-[#FFF6EE] py-16 lg:py-24">
+      <div className="absolute inset-0 -z-10">
+        <div className="pattern-dots-light" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[rgba(40,86,163,0.07)] to-transparent" />
+        <div className="absolute left-[-12%] top-12 h-64 w-64 rounded-full bg-[rgba(15,163,107,0.18)] blur-[200px]" />
+        <div className="absolute right-[-14%] bottom-0 h-72 w-72 rounded-full bg-[rgba(255,111,31,0.18)] blur-[220px]" />
+        <div
+          className="absolute left-[10%] top-[32%] h-24 w-48 -rotate-4 rounded-[28px] border-2 border-transparent"
+          style={{
+            padding: '1px',
+            background: 'linear-gradient(135deg, rgba(255,255,255,0.24), rgba(255,255,255,0.12)) padding-box, linear-gradient(135deg, rgba(40,86,163,0.5), rgba(15,163,107,0.5)) border-box',
+            backgroundClip: 'padding-box, border-box',
+            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+            WebkitMaskComposite: 'xor',
+            maskComposite: 'exclude',
+          }}
+        />
+        <div
+          className="absolute right-[12%] bottom-[18%] h-24 w-52 rotate-5 rounded-[30px] border-2 border-transparent"
+          style={{
+            padding: '1px',
+            background: 'linear-gradient(135deg, rgba(255,255,255,0.22), rgba(255,255,255,0.1)) padding-box, linear-gradient(135deg, rgba(255,111,31,0.5), rgba(15,163,107,0.5)) border-box',
+            backgroundClip: 'padding-box, border-box',
+            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+            WebkitMaskComposite: 'xor',
+            maskComposite: 'exclude',
+          }}
+        />
+      </div>
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-5xl rounded-[26px] border border-slate-200 bg-white p-8 shadow-[0_18px_46px_rgba(15,23,42,0.08)] lg:p-12">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+            <div className="space-y-6">
+              <span
+                className="inline-flex items-center gap-2 rounded-full border-2 border-transparent bg-primary-orange/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.28em] text-primary-orange animate-float-slow"
+                style={{
+                  animationDelay: '0.4s',
+                  background:
+                    'linear-gradient(135deg, rgba(255,247,242,0.9), rgba(255,241,232,0.8)) padding-box, linear-gradient(135deg, rgba(255,111,31,0.5), rgba(15,163,107,0.5), rgba(40,86,163,0.5)) border-box',
+                  backgroundClip: 'padding-box, border-box',
+                  WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+                  WebkitMaskComposite: 'xor',
+                  maskComposite: 'exclude',
+                }}
+              >
+                <Sparkles className="h-4 w-4" /> Free Consultation
+              </span>
+              <div className="space-y-4">
+                <h2 className="text-3xl sm:text-4xl md:text-[44px] font-semibold leading-tight text-primary-navy">
+                  Free Zoho Strategy Session
+                </h2>
+                <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+                  Book a complimentary consultation with our Zoho experts and discover how to transform your operations with a unified Zoho stack tailored to Indian enterprises.
+                </p>
               </div>
-              
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-                Free Zoho Strategy Session
-              </h2>
-              
-              <p className="text-lg lg:text-xl text-gray-600 mb-8 leading-relaxed">
-                Book a complimentary consultation with our Zoho experts and discover how to transform your business.
-              </p>
-
-              {/* Special offer badge */}
-              <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 relative overflow-hidden group">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary-orange/5 to-primary-green/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                <div className="relative z-10">
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-12 h-12 bg-gradient-to-br from-primary-orange to-primary-green rounded-xl flex items-center justify-center flex-shrink-0 shadow-md">
-                      <Gift className="w-6 h-6 text-white" />
-                    </div>
-                    <div>
-                      <p className="font-bold text-base lg:text-lg text-gray-900">Exclusive Offer</p>
-                      <p className="text-gray-600 text-xs lg:text-sm">Dubai DED Businesses</p>
-                    </div>
-                  </div>
-                  <p className="text-gray-900 font-semibold text-sm lg:text-base">
-                    Zoho One at no cost for 12 months – ask today!
+              <div className="flex items-center gap-3 rounded-[18px] border border-slate-200 bg-white px-5 py-4 shadow-[0_12px_32px_rgba(15,23,42,0.08)]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary-orange to-primary-green text-white shadow-md animate-float-slow" style={{ animationDelay: '0.8s' }}>
+                  <Gift className="h-5 w-5" />
+                </span>
+                <div className="space-y-1">
+                  <p className="text-sm font-semibold text-primary-navy">Exclusive Offer</p>
+                  <p className="text-xs uppercase tracking-[0.22em] text-slate-400">Zoho One Roadmap</p>
+                  <p className="text-xs text-slate-600">
+                    Complimentary GST health check & Zoho One deployment plan when you book this session.
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Right side - Form */}
-            <div className="bg-white border border-gray-200 rounded-xl shadow-xl p-8 lg:p-10 order-1 lg:order-2 relative overflow-hidden group">
-              {/* Gradient accent */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-orange to-primary-green"></div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">Get Started Today</h3>
-              <p className="text-gray-600 mb-8">Fill in your details and we'll get back to you</p>
-
-              <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="relative overflow-hidden rounded-[22px] border border-slate-200 bg-white px-6 py-6 shadow-[0_18px_40px_rgba(15,23,42,0.1)] lg:px-8 lg:py-8">
+              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary-orange via-primary-green to-primary-blue" />
+              <div className="mb-6 space-y-1">
+                <h3 className="text-xl font-semibold text-primary-navy">Get Started Today</h3>
+                <p className="text-sm text-slate-500">Fill in your details and we’ll schedule your session within 24 hours.</p>
+              </div>
+              <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
+                  <label className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Full Name</label>
                   <input
                     type="text"
                     name="name"
@@ -82,12 +111,11 @@ export default function SpecialOffer() {
                     onChange={handleChange}
                     placeholder="Enter your full name"
                     required
-                    className="w-full px-5 py-4 rounded-lg border border-gray-300 focus:border-primary-orange focus:ring-2 focus:ring-primary-orange/20 outline-none transition-all bg-white text-base"
+                    className="mt-2 w-full rounded-lg border border-slate-200 px-4 py-3 text-sm text-slate-700 focus:border-primary-orange focus:outline-none focus:ring-2 focus:ring-primary-orange/20"
                   />
                 </div>
-                
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                  <label className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Email Address</label>
                   <input
                     type="email"
                     name="email"
@@ -95,12 +123,11 @@ export default function SpecialOffer() {
                     onChange={handleChange}
                     placeholder="your.email@company.com"
                     required
-                    className="w-full px-5 py-4 rounded-lg border border-gray-300 focus:border-primary-orange focus:ring-2 focus:ring-primary-orange/20 outline-none transition-all bg-white text-base"
+                    className="mt-2 w-full rounded-lg border border-slate-200 px-4 py-3 text-sm text-slate-700 focus:border-primary-orange focus:outline-none focus:ring-2 focus:ring-primary-orange/20"
                   />
                 </div>
-                
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Company Name</label>
+                  <label className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Company Name</label>
                   <input
                     type="text"
                     name="company"
@@ -108,18 +135,28 @@ export default function SpecialOffer() {
                     onChange={handleChange}
                     placeholder="Your company name"
                     required
-                    className="w-full px-5 py-4 rounded-lg border border-gray-300 focus:border-primary-orange focus:ring-2 focus:ring-primary-orange/20 outline-none transition-all bg-white text-base"
+                    className="mt-2 w-full rounded-lg border border-slate-200 px-4 py-3 text-sm text-slate-700 focus:border-primary-orange focus:outline-none focus:ring-2 focus:ring-primary-orange/20"
                   />
                 </div>
-                
+
                 <button
                   type="submit"
-                  className="w-full bg-primary-orange text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-primary-orange/90 transition-all flex items-center justify-center gap-3 group"
+                  className="mt-2 w-full rounded-lg bg-primary-orange px-5 py-3 text-sm font-semibold text-white shadow-[0_16px_32px_rgba(255,111,31,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-orange/90 animate-float-slow"
+                  style={{ animationDelay: '1.2s' }}
                 >
                   Submit & Get Started
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </button>
               </form>
+              <div className="mt-5 space-y-2 text-xs text-slate-500">
+                <div className="flex items-start gap-2">
+                  <ShieldCheck className="mt-0.5 h-4 w-4 text-primary-green" />
+                  <p>Data secured on Zoho’s trusted cloud with ISO, SOC, and GDPR compliance.</p>
+                </div>
+                <div className="flex items-start gap-2">
+                  <Sparkles className="mt-0.5 h-4 w-4 text-primary-blue" />
+                  <p>Bonus: Access to our India-focused automation templates library.</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

@@ -1,135 +1,154 @@
 'use client'
 
-import { Search, Map, Plug, Rocket, BookOpen, LifeBuoy, ArrowRight } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Search, Map, Plug, Rocket, BookOpen, LifeBuoy } from 'lucide-react'
 
 const steps = [
   {
-    icon: Search,
     number: '01',
-    title: 'Discovery',
-    description: 'Understanding your business needs, goals, and current processes.',
-    color: 'from-primary-orange to-primary-green',
+    title: 'Diagnostic Immersion',
+    description: 'Deep-dive workshops that map growth goals, compliance mandates, and existing tech to frame the Zoho outcome charter.',
+    icon: Search,
+    accent: 'linear-gradient(135deg, #2856A3, #0FA36B)',
   },
   {
-    icon: Map,
     number: '02',
-    title: 'Mapping',
-    description: 'Creating a detailed implementation roadmap tailored to your requirements.',
-    color: 'from-primary-green to-primary-blue',
+    title: 'Blueprint Architecture',
+    description: 'Craft cross-functional reference designs covering integrations, security, data residency, and change charters for every unit.',
+    icon: Map,
+    accent: 'linear-gradient(135deg, #0FA36B, #FF6F1F)',
   },
   {
-    icon: Plug,
     number: '03',
-    title: 'Integration',
-    description: 'Seamlessly connecting Zoho with your existing systems and workflows.',
-    color: 'from-primary-blue to-primary-violet',
+    title: 'Integration Fabric',
+    description: 'Engineer secured connectors across ERPs, banking rails, GSTN, and custom apps with audit-first governance baked in.',
+    icon: Plug,
+    accent: 'linear-gradient(135deg, #2856A3, #FF6F1F)',
   },
   {
-    icon: Rocket,
     number: '04',
-    title: 'Go-Live',
-    description: 'Deploying your Zoho solution with minimal disruption to operations.',
-    color: 'from-primary-violet to-primary-orange',
+    title: 'Governed Launch',
+    description: 'Phased rollouts with rehearsal cutovers, risk playbooks, and launch control rooms to safeguard adoption.',
+    icon: Rocket,
+    accent: 'linear-gradient(135deg, #FF6F1F, #0FA36B)',
   },
   {
-    icon: BookOpen,
     number: '05',
-    title: 'Training',
-    description: 'Comprehensive training sessions to empower your team with new tools.',
-    color: 'from-primary-orange to-primary-blue',
+    title: 'Capability Uplift',
+    description: 'Role-based academies, SOP libraries, and adoption telemetry dashboards that fast-track user confidence.',
+    icon: BookOpen,
+    accent: 'linear-gradient(135deg, #2856A3, #0FA36B)',
   },
   {
-    icon: LifeBuoy,
     number: '06',
-    title: 'Support',
-    description: 'Ongoing support and optimization to ensure continued success.',
-    color: 'from-primary-green to-primary-violet',
+    title: 'Value Expansion',
+    description: 'Quarterly value reviews, automation sprints, and hypercare pods that keep the Zoho stack compounding ROI.',
+    icon: LifeBuoy,
+    accent: 'linear-gradient(135deg, #0FA36B, #2856A3)',
   },
 ]
 
 export default function ImplementationTimeline() {
+  const [isVisible, setIsVisible] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+        }
+      },
+      { threshold: 0.2 }
+    )
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current)
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current)
+      }
+    }
+  }, [])
+
   return (
-    <section className="py-16 lg:py-24 bg-white relative overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-7xl mx-auto">
-          {/* Header */}
-          <div className="text-center mb-12 lg:mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Our <span className="text-primary-orange">Implementation</span> Process
-            </h2>
-            <p className="text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto">
-              A proven 6-step approach to ensure your Zoho transformation success
-            </p>
-          </div>
+    <section ref={sectionRef} id="process" className="relative overflow-hidden bg-gradient-to-br from-[#0F1B35] via-[#132B4A] to-[#0A1F33] py-24 text-white">
+      <div className="absolute inset-0 -z-10">
+        <div className="pattern-grid-light opacity-30" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(40,86,163,0.45),transparent_60%),radial-gradient(circle_at_bottom_right,rgba(255,111,31,0.38),transparent_62%),radial-gradient(circle_at_center,rgba(15,163,107,0.32),transparent_70%)]" />
+        <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[rgba(255,111,31,0.5)] to-transparent" />
+        <div
+          className="absolute left-[6%] top-[24%] h-24 w-52 -rotate-4 rounded-[28px] border-2 border-transparent"
+          style={{
+            padding: '1px',
+            background: 'linear-gradient(135deg, rgba(12,36,68,0.3), rgba(12,36,68,0.16)) padding-box, linear-gradient(135deg, rgba(40,86,163,0.55), rgba(15,163,107,0.55)) border-box',
+            backgroundClip: 'padding-box, border-box',
+            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+            WebkitMaskComposite: 'xor',
+            maskComposite: 'exclude',
+          }}
+        />
+        <div
+          className="absolute right-[8%] bottom-[22%] h-24 w-48 rotate-5 rounded-[28px] border-2 border-transparent"
+          style={{
+            padding: '1px',
+            background: 'linear-gradient(135deg, rgba(9,23,45,0.25), rgba(9,23,45,0.14)) padding-box, linear-gradient(135deg, rgba(255,111,31,0.55), rgba(15,163,107,0.55)) border-box',
+            backgroundClip: 'padding-box, border-box',
+            WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+            WebkitMaskComposite: 'xor',
+            maskComposite: 'exclude',
+          }}
+        />
+      </div>
 
-          {/* Desktop: Horizontal Flow with Icons */}
-          <div className="hidden lg:block">
-            <div className="relative">
-              {/* Connecting line */}
-              <div className="absolute top-16 left-0 right-0 h-0.5 bg-gradient-to-r from-primary-orange via-primary-green via-primary-blue via-primary-violet to-primary-orange opacity-20"></div>
-              
-              <div className="grid grid-cols-6 gap-4">
-                {steps.map((step, index) => {
-                  const Icon = step.icon
-                  
-                  return (
-                    <div key={index} className="relative">
-                      {/* Step Card */}
-                      <div className="group bg-white border-2 border-gray-200 rounded-xl p-6 hover:border-primary-orange hover:shadow-lg transition-all duration-300 text-center">
-                        {/* Number badge at top */}
-                        <div className={`absolute -top-4 left-1/2 transform -translate-x-1/2 w-10 h-10 bg-gradient-to-br ${step.color} rounded-full flex items-center justify-center shadow-lg z-10`}>
-                          <span className="text-white font-bold text-sm">{step.number}</span>
-                        </div>
-                        
-                        {/* Icon */}
-                        <div className={`w-16 h-16 bg-gradient-to-br ${step.color} rounded-xl flex items-center justify-center mx-auto mb-4 mt-2 shadow-md group-hover:scale-110 transition-transform duration-300`}>
-                          <Icon className="w-8 h-8 text-white" />
-                        </div>
-                        
-                        {/* Content */}
-                        <h3 className="text-lg font-bold text-gray-900 mb-2">
-                          {step.title}
-                        </h3>
-                        <p className="text-sm text-gray-600 leading-relaxed">
-                          {step.description}
-                        </p>
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          </div>
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className={`mx-auto max-w-4xl text-center transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+        }`}>
+          <span
+            className="inline-flex items-center gap-3 rounded-full border-2 border-transparent bg-white/10 px-4 py-1 text-[11px] font-medium uppercase tracking-[0.32em] text-primary-orange"
+            style={{
+              background:
+                'linear-gradient(135deg, rgba(12,32,64,0.55), rgba(12,32,64,0.4)) padding-box, linear-gradient(135deg, rgba(255,111,31,0.55), rgba(15,163,107,0.55), rgba(40,86,163,0.55)) border-box',
+              backgroundClip: 'padding-box, border-box',
+              WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+              WebkitMaskComposite: 'xor',
+              maskComposite: 'exclude',
+            }}
+          >
+            Proven 6-Step Blueprint
+          </span>
+          <h2 className="mt-5 font-heading text-3xl sm:text-4xl md:text-[44px] font-medium text-white">
+            Our Zoho Transformation Journey
+          </h2>
+          <p className="mx-auto mt-4 max-w-3xl text-base sm:text-lg text-slate-200">
+            A proven 6-step approach that guides discovery, blueprinting, launch, and optimisation so your Zoho programme delivers measurable outcomes.
+          </p>
+        </div>
 
-          {/* Mobile/Tablet: Compact Grid */}
-          <div className="lg:hidden">
-            <div className="grid grid-cols-2 gap-4">
-              {steps.map((step, index) => {
-                const Icon = step.icon
-                
-                return (
-                  <div key={index} className="group bg-white border-2 border-gray-200 rounded-xl p-5 hover:border-primary-orange transition-all duration-300">
-                    {/* Number badge */}
-                    <div className={`inline-flex items-center justify-center w-8 h-8 bg-gradient-to-br ${step.color} rounded-lg mb-3 shadow-md`}>
-                      <span className="text-white font-bold text-xs">{step.number}</span>
-                    </div>
-                    
-                    {/* Icon */}
-                    <div className={`w-12 h-12 bg-gradient-to-br ${step.color} rounded-lg flex items-center justify-center mb-3 shadow-md`}>
-                      <Icon className="w-6 h-6 text-white" />
-                    </div>
-                    
-                    {/* Content */}
-                    <h3 className="text-base font-bold text-gray-900 mb-2">
-                      {step.title}
-                    </h3>
-                    <p className="text-xs text-gray-600 leading-relaxed">
-                      {step.description}
-                    </p>
-                  </div>
-                )
-              })}
-            </div>
+        <div className="relative mt-16">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 xl:grid-cols-6">
+            {steps.map(({ title, description, icon: Icon, accent }, index) => (
+              <article
+                key={title}
+                className={`group relative flex flex-col items-center rounded-[28px] border border-white/20 bg-gradient-to-br from-white via-white/90 to-white/95 px-7 pb-10 pt-14 text-center text-slate-900 shadow-[0_28px_70px_rgba(5,16,33,0.35)] transition-all duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_34px_86px_rgba(5,16,33,0.45)] ${
+                  isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                }`}
+                style={{ transitionDelay: `${index * 80}ms` }}
+              >
+                <span
+                  className="absolute -top-8 flex h-16 w-16 items-center justify-center rounded-[20px] border border-white/60 shadow-[0_16px_40px_rgba(12,28,51,0.2)] animate-float-slow"
+                  style={{ background: accent, animationDelay: `${index * 0.6}s` }}
+                >
+                  <Icon className="h-7 w-7 text-white" />
+                </span>
+                <h3 className="mt-6 font-heading text-lg font-medium text-primary-navy">{title}</h3>
+                <p className="mt-3 font-sans text-sm leading-relaxed text-slate-600">{description}</p>
+                <div className="mt-6 h-0.5 w-2/3 bg-gradient-to-r from-primary-blue via-primary-green to-primary-orange transition-all group-hover:scale-105" />
+              </article>
+            ))}
           </div>
         </div>
       </div>
